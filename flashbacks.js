@@ -44,8 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
       kittenMessageIndex = (kittenMessageIndex + 1) % kittenMessages.length;
 
       kittenMessage.textContent = kittenMessages[kittenMessageIndex];
-
-      kittenButton.textContent = "Give the kitten another pat";
     });
   }
 
