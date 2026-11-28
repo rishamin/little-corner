@@ -28,13 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const kittenButton = document.getElementById("kitten-interaction");
 
   const kittenMessages = [
-    "I'm here with you. We can take our time.",
-    "You're doing just fine, little one.",
+    "I'm here with you. We can take our time",
+    "You're doing just fine",
     "Maybe we could get cosy for a bit?",
-    "No rush. We can stay here together.",
-    "You deserve a little gentleness.",
-    "One tiny step is enough.",
-    "It's okay to take a break."
+    "No rush. We can stay here together",
+    "You deserve a little gentleness",
+    "One tiny step is enough",
+    "It's okay to take a break"
   ];
 
   let kittenMessageIndex = 0;
