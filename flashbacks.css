@@ -194,7 +194,6 @@ summary:focus-visible {
 body.little-mode .kitten-message {
   max-width: 215px;
   padding: 14px 17px;
-  background: #f7eaf3;
 }
 
 body.little-mode .kitten-message p {
@@ -790,6 +789,7 @@ body.little-mode .alternatives-content {
   .kitten-image-wrap {
     width: 82px;
     height: 82px;
+    flex-shrink: 0;
   }
 
   .kitten-message {
