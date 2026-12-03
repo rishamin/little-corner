@@ -1363,8 +1363,8 @@ body.little-mode .dialogue-number {
 
 .flower-center-button {
   position: absolute;
-  top: 50%;
-  left: 50%;
+ top: calc(50% - 2px);
+left: calc(50% - 2px);
   width: 25%;
   aspect-ratio: 1;
   display: flex;
@@ -1390,8 +1390,8 @@ body.little-mode .dialogue-number {
 
 .flower-petal {
   position: absolute;
-  width: 27px;
-  height: 27px;
+  width: 25px;
+  height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1424,7 +1424,7 @@ body.little-mode .dialogue-number {
 
 .petal-top {
   top: 13%;
-  left: 50%;
+  left: calc(50% - 1px);
   transform: translateX(-50%);
 }
 
@@ -1519,8 +1519,8 @@ body.little-mode .dialogue-number {
   }
 
   .flower-petal {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     font-size: 9px;
   }
 
