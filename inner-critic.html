@@ -407,6 +407,7 @@
 
 
 
+
 <!-- THOUGHT GARDEN -->
 
 <section class="garden-section" id="thought-garden">
@@ -416,188 +417,83 @@
     <h2>Thought Garden</h2>
 
     <p class="normal-text">
-      Inner critic attacks can take different forms. Explore the
-      flowers to understand how these patterns work and how you
-      might respond to them.
+      Explore the flowers to learn about different inner critic patterns.
     </p>
 
     <p class="little-text">
-      Our inner critic has different ways of being unkind.
-      Let's get to know these patterns, one flower at a time.
+      Choose a flower to explore these patterns.
     </p>
   </div>
 
+  <div class="flowers-row">
 
-  <!-- FLOWER 1: PERFECTIONISM -->
-
-  <div class="garden-group perfectionism-group">
-
-    <div class="group-heading">
-      <div>
-        <p class="group-eyebrow">FLOWER ONE</p>
-        <h3>Perfectionism Attacks</h3>
-        <p class="normal-text">
-          When the inner critic demands too much, turns mistakes
-          into failures, and makes self-worth depend on performance.
-        </p>
-        <p class="little-text">
-          When the inner critic says you must be perfect,
-          work harder, or never make mistakes.
-        </p>
-      </div>
-      <span class="group-count">01–05</span>
+    <div class="flower-card">
+      <button class="flower-trigger" type="button"
+              data-dialogue="garden-dialogue-1"
+              aria-label="Explore Perfectionism Attacks">
+        <img src="assets/daisy.png" alt="" class="garden-flower">
+        <span class="flower-center-label">01–05</span>
+      </button>
+      <h3>Perfectionism</h3>
+      <p>Perfectionism Attacks</p>
     </div>
 
-    <div class="flower-container">
-      <div class="flower-visual">
+    <div class="flower-card">
+      <button class="flower-trigger" type="button"
+              data-dialogue="garden-dialogue-2"
+              aria-label="Explore Self-Criticism Attacks">
+        <img src="assets/daisy.png" alt="" class="garden-flower">
+        <span class="flower-center-label">06–09</span>
+      </button>
+      <h3>Self-Criticism</h3>
+      <p>Self-Criticism Attacks</p>
+    </div>
 
-        <img src="assets/daisy.png" alt="Perfectionism Attacks flower"
-             class="garden-flower">
-
-        <span class="flower-center-label">PERFECTIONISM</span>
-
-        <button class="petal-button petal-1" data-pattern="1"
-                type="button" aria-label="Pattern 1">01</button>
-        <button class="petal-button petal-2" data-pattern="2"
-                type="button" aria-label="Pattern 2">02</button>
-        <button class="petal-button petal-3" data-pattern="3"
-                type="button" aria-label="Pattern 3">03</button>
-        <button class="petal-button petal-4" data-pattern="4"
-                type="button" aria-label="Pattern 4">04</button>
-        <button class="petal-button petal-5" data-pattern="5"
-                type="button" aria-label="Pattern 5">05</button>
-
-      </div>
-
-      <div class="garden-dialogue" id="garden-dialogue-1" hidden>
-        <button class="dialogue-close" type="button"
-                aria-label="Close">×</button>
-        <p class="dialogue-number"></p>
-        <h4 class="dialogue-title"></h4>
-        <p class="dialogue-description"></p>
-        <div class="dialogue-response">
-          <p class="dialogue-response-label">A kinder response</p>
-          <p class="dialogue-response-text"></p>
-        </div>
-      </div>
+    <div class="flower-card">
+      <button class="flower-trigger" type="button"
+              data-dialogue="garden-dialogue-3"
+              aria-label="Explore Endangerment Attacks">
+        <img src="assets/daisy.png" alt="" class="garden-flower">
+        <span class="flower-center-label">10–14</span>
+      </button>
+      <h3>Endangerment</h3>
+      <p>Endangerment Attacks</p>
     </div>
 
   </div>
 
+  <div class="garden-dialogues">
 
-  <!-- FLOWER 2: SELF-CRITICISM -->
-
-  <div class="garden-group self-criticism-group">
-
-    <div class="group-heading">
-      <div>
-        <p class="group-eyebrow">FLOWER TWO</p>
-        <h3>Self-Criticism Attacks</h3>
-        <p class="normal-text">
-          When the inner critic uses guilt, rigid expectations,
-          overwork, and harsh judgments to keep you under pressure.
-        </p>
-        <p class="little-text">
-          When your inner critic makes you feel guilty,
-          pushes you too hard, or calls you names.
-        </p>
-      </div>
-      <span class="group-count">06–09</span>
+    <div class="garden-dialogue" id="garden-dialogue-1" hidden>
+      <button class="dialogue-close" type="button" aria-label="Close">×</button>
+      <h3>Perfectionism Attacks</h3>
+      <p>
+        When the inner critic demands too much, turns mistakes into
+        failures, and makes self-worth depend on performance.
+      </p>
     </div>
 
-    <div class="flower-container">
-      <div class="flower-visual">
-
-        <img src="assets/daisy.png" alt="Self-Criticism Attacks flower"
-             class="garden-flower">
-
-        <span class="flower-center-label">SELF-CRITICISM</span>
-
-        <button class="petal-button petal-1" data-pattern="6"
-                type="button" aria-label="Pattern 6">06</button>
-        <button class="petal-button petal-2" data-pattern="7"
-                type="button" aria-label="Pattern 7">07</button>
-        <button class="petal-button petal-3" data-pattern="8"
-                type="button" aria-label="Pattern 8">08</button>
-        <button class="petal-button petal-4" data-pattern="9"
-                type="button" aria-label="Pattern 9">09</button>
-
-      </div>
-
-      <div class="garden-dialogue" id="garden-dialogue-2" hidden>
-        <button class="dialogue-close" type="button"
-                aria-label="Close">×</button>
-        <p class="dialogue-number"></p>
-        <h4 class="dialogue-title"></h4>
-        <p class="dialogue-description"></p>
-        <div class="dialogue-response">
-          <p class="dialogue-response-label">A kinder response</p>
-          <p class="dialogue-response-text"></p>
-        </div>
-      </div>
+    <div class="garden-dialogue" id="garden-dialogue-2" hidden>
+      <button class="dialogue-close" type="button" aria-label="Close">×</button>
+      <h3>Self-Criticism Attacks</h3>
+      <p>
+        When the inner critic uses guilt, rigid expectations,
+        overwork, and harsh judgments to keep you under pressure.
+      </p>
     </div>
 
-  </div>
-
-
-  <!-- FLOWER 3: ENDANGERMENT -->
-
-  <div class="garden-group endangerment-group">
-
-    <div class="group-heading">
-      <div>
-        <p class="group-eyebrow">FLOWER THREE</p>
-        <h3>Endangerment Attacks</h3>
-        <p class="normal-text">
-          When the inner critic makes the world feel more dangerous,
-          creates urgency, and keeps anticipating threats.
-        </p>
-        <p class="little-text">
-          When your mind expects danger, makes everything feel urgent,
-          or keeps imagining the worst.
-        </p>
-      </div>
-      <span class="group-count">10–14</span>
-    </div>
-
-    <div class="flower-container">
-      <div class="flower-visual">
-
-        <img src="assets/daisy.png" alt="Endangerment Attacks flower"
-             class="garden-flower">
-
-        <span class="flower-center-label">ENDANGERMENT</span>
-
-        <button class="petal-button petal-1" data-pattern="10"
-                type="button" aria-label="Pattern 10">10</button>
-        <button class="petal-button petal-2" data-pattern="11"
-                type="button" aria-label="Pattern 11">11</button>
-        <button class="petal-button petal-3" data-pattern="12"
-                type="button" aria-label="Pattern 12">12</button>
-        <button class="petal-button petal-4" data-pattern="13"
-                type="button" aria-label="Pattern 13">13</button>
-        <button class="petal-button petal-5" data-pattern="14"
-                type="button" aria-label="Pattern 14">14</button>
-
-      </div>
-
-      <div class="garden-dialogue" id="garden-dialogue-3" hidden>
-        <button class="dialogue-close" type="button"
-                aria-label="Close">×</button>
-        <p class="dialogue-number"></p>
-        <h4 class="dialogue-title"></h4>
-        <p class="dialogue-description"></p>
-        <div class="dialogue-response">
-          <p class="dialogue-response-label">A kinder response</p>
-          <p class="dialogue-response-text"></p>
-        </div>
-      </div>
+    <div class="garden-dialogue" id="garden-dialogue-3" hidden>
+      <button class="dialogue-close" type="button" aria-label="Close">×</button>
+      <h3>Endangerment Attacks</h3>
+      <p>
+        When the inner critic makes the world feel more dangerous,
+        creates urgency, and keeps anticipating threats.
+      </p>
     </div>
 
   </div>
 
 </section>
-
 
     <!-- EXPLORE ALL PATTERNS -->
 
