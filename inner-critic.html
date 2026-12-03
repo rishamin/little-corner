@@ -1,0 +1,1221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>When the Inner Critic Gets Loud ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="inner-critic.css">
+  <script src="inner-critic.js" defer></script>
+</head>
+
+<body>
+
+  <div class="inner-critic-page">
+
+    <!-- HEADER -->
+
+    <header class="critic-header">
+      <section class="mode-section" aria-label="Reading mode">
+        <div class="mode-description">
+          <span class="mode-title">Little Mode</span>
+          <span class="mode-subtitle">
+            Softer words, smaller steps.
+          </span>
+        </div>
+
+        <button
+          class="mode-toggle"
+          id="little-mode-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="toggle-label">Turn on</span>
+          <span class="toggle-indicator" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <p class="eyebrow">A little space for a kinder voice</p>
+
+      <h1>When the Inner Critic Gets Loud</h1>
+
+      <p class="page-intro">
+        A place to recognize critical thoughts, understand where they come
+        from, and find a more balanced way to respond.
+      </p>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="welcome-card">
+      <div class="welcome-icon" aria-hidden="true">♡</div>
+
+      <div class="normal-text">
+        <h2>You don't have to believe every thought you have.</h2>
+        <p>
+          Self-critical thoughts can feel convincing, especially when they have been repeated for a long time. But a thought is not
+          automatically a fact, and you do not have to follow every judgment your mind produces.
+        </p>
+      </div>
+
+      <div class="little-text">
+        <h2>Not every thought tells the truth.</h2>
+        <p>
+          Sometimes our minds say unkind things. That doesn't make them true. We can pause and find a gentler thought.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- PAUSE & NOTICE -->
+
+    <section class="checkin-section" id="pause-and-notice">
+
+      <div class="section-heading">
+        <p class="section-eyebrow">A SMALL MOMENT FOR YOURSELF</p>
+        <h2>Pause & Notice</h2>
+
+        <p class="normal-text">
+          If a critical thought is bothering you, you can explore it
+          one step at a time. There is no need to find the perfect answer.
+        </p>
+
+        <p class="little-text">
+          Let's take a little pause. We can look at one thought
+          at a time. No need to get everything right.
+        </p>
+      </div>
+
+
+      <!-- STEP 1 -->
+
+      <div class="checkin-step active" id="checkin-step-1" data-step="1">
+
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Notice the thought</h3>
+            <p class="normal-text">
+              What has your inner critic been saying?
+            </p>
+            <p class="little-text">
+              What is that unkind voice saying?
+            </p>
+          </div>
+        </div>
+
+        <div class="thought-options" id="thought-options">
+
+          <button class="thought-option" type="button"
+            data-thought="I must do everything perfectly."
+            data-patterns="1">
+            "I must do everything perfectly."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="I always get things wrong."
+            data-patterns="2,3,9">
+            "I always get things wrong."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="I should be doing something useful."
+            data-patterns="7,8">
+            "I should be doing something useful."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="I have hurt someone. Everything is my fault."
+            data-patterns="6,9">
+            "Everything is my fault."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="Something bad is going to happen."
+            data-patterns="10,14">
+            "Something bad is going to happen."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="I am falling behind everyone else."
+            data-patterns="5,8,12">
+            "I am falling behind everyone else."
+          </button>
+
+          <button class="thought-option" type="button"
+            data-thought="I am not good enough."
+            data-patterns="3,5,9">
+            "I am not good enough."
+          </button>
+
+        </div>
+
+        <label class="custom-thought-label" for="custom-thought">
+          <span class="normal-text">Or write down a different thought:</span>
+          <span class="little-text">Or tell us what your mind is saying:</span>
+        </label>
+
+        <textarea
+          id="custom-thought"
+          rows="3"
+          placeholder="Write your thought here..."
+        ></textarea>
+
+        <div class="checkin-actions">
+          <button class="primary-button" id="step-1-next" type="button">
+            Continue
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- STEP 2 -->
+
+      <div class="checkin-step" id="checkin-step-2" data-step="2" hidden>
+
+        <div class="step-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Recognize the pattern</h3>
+            <p class="normal-text">
+              Which of these patterns sound familiar? You can choose
+              more than one.
+            </p>
+            <p class="little-text">
+              What does this thought sound like?
+              You can pick a few.
+            </p>
+          </div>
+        </div>
+
+        <div class="selected-thought" id="selected-thought">
+          Your selected thought will appear here.
+        </div>
+
+        <div class="pattern-options" id="pattern-options">
+
+          <label class="pattern-option">
+            <input type="checkbox" value="1">
+            <span>Perfectionism</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="2">
+            <span>All-or-None Thinking</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="3">
+            <span>Self-Hate & Shame</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="4">
+            <span>Overthinking & Worry</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="5">
+            <span>Unfair Comparisons</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="6">
+            <span>Guilt</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="7">
+            <span>Shoulding</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="8">
+            <span>Over-productivity</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="9">
+            <span>Harsh Judgments</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="10">
+            <span>Catastrophizing</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="11">
+            <span>Negative Focus</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="12">
+            <span>Time Urgency</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="13">
+            <span>Performance Anxiety</span>
+          </label>
+
+          <label class="pattern-option">
+            <input type="checkbox" value="14">
+            <span>Fear of Being Attacked</span>
+          </label>
+
+        </div>
+
+        <p class="selection-hint normal-text">
+          These patterns can overlap. You don't have to choose just one.
+        </p>
+
+        <p class="selection-hint little-text">
+          A thought can fit in a few places. That's okay.
+        </p>
+
+        <div class="checkin-actions">
+          <button class="secondary-button" id="step-2-back" type="button">
+            Back
+          </button>
+          <button class="primary-button" id="step-2-next" type="button">
+            Continue
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- STEP 3 -->
+
+      <div class="checkin-step" id="checkin-step-3" data-step="3" hidden>
+
+        <div class="step-heading">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Find another perspective</h3>
+            <p class="normal-text">
+              Here are some responses that may help you look at the
+              situation more fairly.
+            </p>
+            <p class="little-text">
+              Let's try looking at this another way.
+            </p>
+          </div>
+        </div>
+
+        <div class="perspective-results" id="perspective-results">
+          <!-- Responses will be inserted here by JavaScript. -->
+        </div>
+
+        <div class="checkin-actions">
+          <button class="secondary-button" id="step-3-back" type="button">
+            Back
+          </button>
+          <button class="primary-button" id="step-3-next" type="button">
+            Continue
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- STEP 4 -->
+
+      <div class="checkin-step" id="checkin-step-4" data-step="4" hidden>
+
+        <div class="step-heading">
+          <span class="step-number">04</span>
+          <div>
+            <h3>Choose what helps</h3>
+            <p class="normal-text">
+              You don't have to agree with every response. What would
+              feel most helpful right now?
+            </p>
+            <p class="little-text">
+              You don't have to believe everything yet.
+              What would help a little?
+            </p>
+          </div>
+        </div>
+
+        <div class="response-choices" id="response-choices">
+
+          <label class="response-choice">
+            <input type="radio" name="response-choice" value="believable">
+            <span class="normal-text">This feels believable.</span>
+            <span class="little-text">I can believe this a little.</span>
+          </label>
+
+          <label class="response-choice">
+            <input type="radio" name="response-choice" value="gentler">
+            <span class="normal-text">I'd like a gentler version.</span>
+            <span class="little-text">Can we make it softer?</span>
+          </label>
+
+          <label class="response-choice">
+            <input type="radio" name="response-choice" value="not-yet">
+            <span class="normal-text">I don't believe it yet.</span>
+            <span class="little-text">It's hard to believe right now.</span>
+          </label>
+
+          <label class="response-choice">
+            <input type="radio" name="response-choice" value="pause">
+            <span class="normal-text">I just want to sit with this.</span>
+            <span class="little-text">I want to rest for a little while.</span>
+          </label>
+
+        </div>
+
+        <div class="final-response" id="final-response" hidden>
+          <!-- A response will be inserted here by JavaScript. -->
+        </div>
+
+        <div class="checkin-actions">
+          <button class="secondary-button" id="step-4-back" type="button">
+            Back
+          </button>
+          <button class="primary-button" id="finish-checkin" type="button">
+            Finish
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- PROGRESS -->
+
+      <div class="checkin-progress" id="checkin-progress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">
+          Step 1 of 4
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- THOUGHT GARDEN -->
+
+    <section class="garden-section" id="thought-garden">
+
+      <div class="section-heading">
+        <p class="section-eyebrow">GET TO KNOW THE PATTERNS</p>
+        <h2>Thought Garden</h2>
+
+        <p class="normal-text">
+          Inner critic attacks can take different forms. Explore the
+          patterns below to understand how they work and how you might
+          respond to them.
+        </p>
+
+        <p class="little-text">
+          Sometimes our inner critic has different ways of being unkind.
+          Let's get to know these patterns.
+        </p>
+      </div>
+
+
+      <!-- GROUP 1 -->
+
+      <div class="garden-group perfectionism-group">
+
+        <div class="group-heading">
+          <div>
+            <p class="group-eyebrow">GROUP ONE</p>
+            <h3>Perfectionism Attacks</h3>
+            <p class="normal-text">
+              When the inner critic demands too much, turns mistakes
+              into failures, and makes self-worth depend on performance.
+            </p>
+            <p class="little-text">
+              When the inner critic says you must be perfect,
+              work harder, or never make mistakes.
+            </p>
+          </div>
+          <span class="group-count">09</span>
+        </div>
+
+        <div class="garden-grid">
+
+          <a class="garden-item" href="#pattern-1">
+            <span class="garden-number">01</span>
+            <span>Perfectionism</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-2">
+            <span class="garden-number">02</span>
+            <span>All-or-None Thinking</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-3">
+            <span class="garden-number">03</span>
+            <span>Self-Hate & Shame</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-4">
+            <span class="garden-number">04</span>
+            <span>Overthinking & Worry</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-5">
+            <span class="garden-number">05</span>
+            <span>Unfair Comparisons</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-6">
+            <span class="garden-number">06</span>
+            <span>Guilt</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-7">
+            <span class="garden-number">07</span>
+            <span>Shoulding</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-8">
+            <span class="garden-number">08</span>
+            <span>Over-productivity</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-9">
+            <span class="garden-number">09</span>
+            <span>Harsh Judgments</span>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- GROUP 2 -->
+
+      <div class="garden-group endangerment-group">
+
+        <div class="group-heading">
+          <div>
+            <p class="group-eyebrow">GROUP TWO</p>
+            <h3>Endangerment Attacks</h3>
+            <p class="normal-text">
+              When the inner critic makes the world feel more dangerous,
+              creates urgency, and keeps anticipating threats.
+            </p>
+            <p class="little-text">
+              When your mind expects danger, makes everything feel urgent,
+              or keeps imagining the worst.
+            </p>
+          </div>
+          <span class="group-count">05</span>
+        </div>
+
+        <div class="garden-grid">
+
+          <a class="garden-item" href="#pattern-10">
+            <span class="garden-number">10</span>
+            <span>Catastrophizing</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-11">
+            <span class="garden-number">11</span>
+            <span>Negative Focus</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-12">
+            <span class="garden-number">12</span>
+            <span>Time Urgency</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-13">
+            <span class="garden-number">13</span>
+            <span>Performance Anxiety</span>
+          </a>
+
+          <a class="garden-item" href="#pattern-14">
+            <span class="garden-number">14</span>
+            <span>Fear of Being Attacked</span>
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- EXPLORE ALL PATTERNS -->
+
+    <section class="patterns-section" id="all-patterns">
+
+      <div class="section-heading">
+        <p class="section-eyebrow">A CLOSER LOOK</p>
+        <h2>Explore All Patterns</h2>
+
+        <p class="normal-text">
+          Each pattern includes a description and a thought-correction
+          response. Open whichever one feels relevant to you.
+        </p>
+
+        <p class="little-text">
+          You can open any card that feels familiar.
+        </p>
+      </div>
+
+
+      <!-- 01 -->
+
+      <details class="pattern-card blue-card" id="pattern-1" data-pattern="1">
+        <summary>
+          <span class="pattern-number">01</span>
+          <span class="pattern-title">Perfectionism</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              The belief that you must perform perfectly to be safe,
+              accepted, or worthy of support.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              My perfectionism developed as an attempt to gain safety
+              and support in a difficult family environment. But
+              perfection is an impossible standard. I do not have to
+              be perfect to be safe or loved in the present. I have
+              the right to make mistakes. Mistakes do not define me.
+              They are opportunities to practice treating myself
+              with care.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like everything has to be perfect.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't have to be perfect to deserve love or support.
+              I can make mistakes. A mistake doesn't make me bad.
+              I can learn and still be kind to myself.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 02 -->
+
+      <details class="pattern-card blue-card" id="pattern-2" data-pattern="2">
+        <summary>
+          <span class="pattern-number">02</span>
+          <span class="pattern-title">All-or-None & Black-and-White Thinking</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Seeing situations in extremes, as complete success or
+              complete failure, with little room for nuance.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I reject extreme and overgeneralized judgments.
+              One difficult experience does not mean I am stuck
+              in a pattern of defeat. Words like "always" and
+              "never" rarely describe the full picture.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Thinking that one mistake means everything went wrong.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              One hard moment doesn't mean everything is bad.
+              Things can be mixed. Something can go wrong
+              without everything going wrong.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 03 -->
+
+      <details class="pattern-card blue-card" id="pattern-3" data-pattern="3">
+        <summary>
+          <span class="pattern-number">03</span>
+          <span class="pattern-title">Self-Hate, Self-Disgust & Toxic Shame</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Treating yourself as fundamentally bad, unacceptable,
+              or undeserving of care because of your feelings or flaws.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I commit to being on my own side. I am a good enough
+              person, and I refuse to attack myself. I do not deserve
+              shame for ordinary human feelings such as anger,
+              sadness, fear, or distress. I can work on self-criticism
+              without criticizing myself for finding it difficult.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like there is something wrong with you.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I am not a bad person for having big feelings.
+              I can be upset, angry, or scared. I still deserve
+              care. I don't have to be mean to myself.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 04 -->
+
+      <details class="pattern-card blue-card" id="pattern-4" data-pattern="4">
+        <summary>
+          <span class="pattern-number">04</span>
+          <span class="pattern-title">Micromanagement, Worry & Overthinking</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Repeatedly reviewing details, second-guessing decisions,
+              anticipating problems, and trying to control uncertain
+              outcomes.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I do not need to examine every detail repeatedly or
+              endlessly second-guess myself. I cannot change the past,
+              and I cannot make the future perfectly safe. I can let
+              go of what is outside my control and work toward what is
+              good enough. My efforts may or may not produce the
+              outcome I want, and I can still be okay.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Thinking about the same thing again and again,
+              trying to make sure nothing goes wrong.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't have to figure everything out right now.
+              I can't control everything. I can do what I can
+              and let the rest wait.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 05 -->
+
+      <details class="pattern-card blue-card" id="pattern-5" data-pattern="5">
+        <summary>
+          <span class="pattern-number">05</span>
+          <span class="pattern-title">Unfair Comparisons</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Comparing yourself unfavorably with other people or
+              with your own moments of highest performance.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I refuse to compare my inner experience with other
+              people's outward appearances. I do not have to perform
+              at my best all the time. I am allowed to feel bad,
+              even when other people seem happy or successful.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like everyone else is doing better than you.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't know everything about other people's lives.
+              I don't have to be at my best every day.
+              I can have a hard day and still be doing okay.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 06 -->
+
+      <details class="pattern-card blue-card" id="pattern-6" data-pattern="6">
+        <summary>
+          <span class="pattern-number">06</span>
+          <span class="pattern-title">Guilt</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Treating the feeling of guilt as proof that you have
+              done something wrong or deserve punishment.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              Feeling guilty does not automatically mean I am guilty.
+              I do not have to make decisions out of guilt. If I
+              unintentionally hurt someone, I can apologize, make
+              amends, and then allow myself to move forward. I do not
+              need to apologize repeatedly or accept unfair blame.
+              Sometimes guilt is fear in disguise: I can feel guilty
+              and afraid without actually being at fault or in danger.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling guilty and thinking you must have done
+              something bad.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              Feeling guilty doesn't always mean I did something wrong.
+              If I made a mistake, I can try to make it right.
+              I don't have to punish myself forever.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 07 -->
+
+      <details class="pattern-card blue-card" id="pattern-7" data-pattern="7">
+        <summary>
+          <span class="pattern-number">07</span>
+          <span class="pattern-title">"Shoulding"</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Using rigid internal rules and demands about what you
+              should do, feel, or achieve.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I can replace "I should" with "I want to" and ask myself
+              whether this is something I genuinely choose. I can
+              still recognize real responsibilities and commitments
+              without turning every preference into an obligation.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like you must do everything you tell yourself
+              to do.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              Maybe I don't have to say "I should".
+              I can ask what I want or need.
+              Some things can wait.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 08 -->
+
+      <details class="pattern-card blue-card" id="pattern-8" data-pattern="8">
+        <summary>
+          <span class="pattern-number">08</span>
+          <span class="pattern-title">Over-productivity & Workaholism</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Measuring your worth through constant activity,
+              productivity, and achievement.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I am a human being, not a human doing. I do not have
+              to be productive all the time. Balancing work with
+              play and rest helps me function over the long term.
+              My energy and efficiency naturally change, and that
+              is a normal part of being human.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like you always have to be doing something useful.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I am a person, not a machine. I can rest and play.
+              I don't have to earn every break.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 09 -->
+
+      <details class="pattern-card blue-card" id="pattern-9" data-pattern="9">
+        <summary>
+          <span class="pattern-number">09</span>
+          <span class="pattern-title">Harsh Judgments of Self & Others</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Using insults, labels, and harsh judgments toward
+              yourself or others.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I will not let the critical voices of my early life
+              continue through me. I refuse to attack myself or
+              abuse others. I can recognize where criticism and
+              blame belong without automatically turning them
+              against myself or people in my present life.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Calling yourself names or treating yourself harshly.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't have to talk to myself like a bully.
+              I can be upset about something without being cruel
+              to myself or anyone else.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 10 -->
+
+      <details class="pattern-card pink-card" id="pattern-10" data-pattern="10">
+        <summary>
+          <span class="pattern-number">10</span>
+          <span class="pattern-title">Drasticizing & Catastrophizing</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Imagining the worst possible outcome, exaggerating
+              danger, or interpreting ordinary discomfort as
+              a sign of disaster.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I can feel afraid without assuming I am in danger.
+              I will not blow situations out of proportion or
+              frighten myself with imagined disasters. I can look
+              at what is actually happening rather than treating
+              every worry as a prediction.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Imagining that something terrible is about to happen.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I feel scared, but that doesn't mean something bad
+              is happening. A scary thought is not a prediction.
+              I can look at what is really here.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 11 -->
+
+      <details class="pattern-card pink-card" id="pattern-11" data-pattern="11">
+        <summary>
+          <span class="pattern-number">11</span>
+          <span class="pattern-title">Negative Focus</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Focusing repeatedly on what is wrong while overlooking
+              positive qualities, accomplishments, and experiences.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I can stop dwelling only on what might be wrong with
+              me or the world around me. I will not minimize my
+              strengths or discount what I have achieved. I can
+              deliberately notice my qualities, accomplishments,
+              and the meaningful things around me: nature, music,
+              beauty, friends, pets, and everyday experiences.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Seeing only the bad things and forgetting everything else.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              Not everything is bad. I can notice one thing I like,
+              one thing I did, or one small thing that feels nice.
+              The good things count too.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 12 -->
+
+      <details class="pattern-card pink-card" id="pattern-12" data-pattern="12">
+        <summary>
+          <span class="pattern-number">12</span>
+          <span class="pattern-title">Time Urgency</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Feeling that everything must be done immediately,
+              even when there is no actual emergency.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I am not automatically in danger because I am taking
+              my time. I do not need to rush unless there is a real
+              emergency. I can learn to approach everyday activities
+              at a more relaxed pace.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling like you have to hurry all the time.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't have to rush. I can slow down.
+              Not everything needs to happen right now.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 13 -->
+
+      <details class="pattern-card pink-card" id="pattern-13" data-pattern="13">
+        <summary>
+          <span class="pattern-number">13</span>
+          <span class="pattern-title">Disabling Performance Anxiety</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Becoming so afraid of failure, judgment, or criticism
+              that it becomes difficult to begin or complete tasks.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              I can reduce procrastination by remembering that I
+              do not have to meet unfair or perfectionistic
+              expectations. Even when I feel afraid, I can protect
+              myself from unfair criticism. Fear does not have
+              to make my decisions for me.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Feeling too scared to start because you might get
+              something wrong.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              I don't have to do it perfectly. I can start small.
+              Being scared doesn't mean I can't try.
+              I don't have to listen to every fear.
+            </p>
+          </div>
+        </div>
+      </details>
+
+
+      <!-- 14 -->
+
+      <details class="pattern-card pink-card" id="pattern-14" data-pattern="14">
+        <summary>
+          <span class="pattern-number">14</span>
+          <span class="pattern-title">Perseverating About Being Attacked</span>
+          <span class="pattern-arrow" aria-hidden="true">⌄</span>
+        </summary>
+
+        <div class="pattern-content">
+          <div class="normal-text">
+            <p class="pattern-description">
+              Expecting other people to behave like past bullies
+              or critics, even when there is no clear evidence
+              of a current threat.
+            </p>
+            <h4>A more balanced response</h4>
+            <p>
+              Unless there are clear signs of danger, I can pause
+              before projecting past experiences onto people in
+              the present. Many people are not looking to hurt me.
+              I can recognize actual warning signs, remember the
+              support available to me, and allow myself to notice
+              evidence of safety and care.
+            </p>
+          </div>
+
+          <div class="little-text">
+            <p class="pattern-description">
+              Expecting people to hurt you because someone hurt
+              you before.
+            </p>
+            <h4>A kinder thought</h4>
+            <p>
+              Not everyone is like the people who hurt me.
+              I can take my time getting to know someone.
+              I can notice when I feel safe, too.
+            </p>
+          </div>
+        </div>
+      </details>
+
+    </section>
+
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="closing-card">
+
+      <div class="normal-text">
+        <h2>You are not your inner critic.</h2>
+        <p>
+          You do not have to argue with every critical thought.
+          You can notice it, question it, and choose not to follow it.
+          Changing familiar patterns takes time, and you are allowed
+          to approach that process with patience.
+        </p>
+      </div>
+
+      <div class="little-text">
+        <h2>You are not the mean voice in your head.</h2>
+        <p>
+          You don't have to listen to every unkind thought.
+          We can take our time learning a kinder way.
+          Little steps count, too.
+        </p>
+      </div>
+
+      <span class="closing-heart" aria-hidden="true">♡</span>
+
+    </section>
+
+
+    <!-- FLOATING KITTEN -->
+
+    <aside class="kitten-companion" aria-label="Your little companion">
+
+      <div class="kitten-message" aria-live="polite">
+        <p id="kitten-message">
+          You don't have to listen to every mean thought.
+        </p>
+      </div>
+
+      <div class="kitten-bottom">
+
+        <button
+          class="kitten-interaction"
+          id="kitten-interaction"
+          type="button"
+          aria-label="Give the kitten a little pat"
+        >
+          <span class="pat-heart" aria-hidden="true">♡</span>
+          <span class="pat-label">Give a pat</span>
+        </button>
+
+        <div class="kitten-image-wrap">
+          <img
+            src="assets/mascot.png"
+            alt="Your little kitten companion"
+            id="critic-kitten"
+          >
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- FOOTER -->
+
+    <footer class="critic-footer">
+      <a class="footer-home-link" href="index.html">
+        ← Back to Little One’s Haven
+      </a>
+      <p>Take what helps. Leave what doesn't. ♡</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
