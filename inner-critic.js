@@ -392,6 +392,19 @@ document.addEventListener("DOMContentLoaded", () => {
     "You are allowed to be a work in progress."
   ];
 
+  let kittenMessageIndex = 0;
+
+  if (kittenButton) {
+    kittenButton.addEventListener("click", () => {
+      kittenMessageIndex =
+        (kittenMessageIndex + 1) % kittenMessages.length;
+
+      if (kittenMessage) {
+        kittenMessage.textContent = kittenMessages[kittenMessageIndex];
+      }
+    });
+  }
+
   // ----------------------------------------
   // INITIAL STATE
   // ----------------------------------------
