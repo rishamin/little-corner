@@ -7,10 +7,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const littleModeToggle = document.getElementById("little-mode-toggle");
 
   if (littleModeToggle) {
-    littleModeToggle.addEventListener("change", () => {
-      const enabled = littleModeToggle.checked;
+    littleModeToggle.addEventListener("click", () => {
+      const enabled = !document.body.classList.contains("little-mode");
+
       document.body.classList.toggle("little-mode", enabled);
+
       littleModeToggle.setAttribute("aria-pressed", String(enabled));
+
+      const toggleLabel = littleModeToggle.querySelector(".toggle-label");
+
+      if (toggleLabel) {
+        toggleLabel.textContent = enabled ? "Turn off" : "Turn on";
+      }
     });
   }
 
