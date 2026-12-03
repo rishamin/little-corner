@@ -119,7 +119,7 @@ const questions = [
       {
         label: "Yes",
         value: "yes",
-        rec: "Put them on if they feel comfortable. You don't have to block out every sound.",
+        rec: "Put headphones, earplugs, or something soft for your ears if it feels comfortable. You don't have to block out every sound.",
         priority: 2
       },
       {
@@ -189,7 +189,7 @@ const questions = [
       {
         label: "Yes",
         value: "yes",
-        rec: "Put them on if they make the light easier to tolerate.",
+        rec: "Put sunglasses, a hat, or a hood on if it makes the light easier to tolerate.",
         priority: 2
       },
       {
@@ -239,7 +239,7 @@ const questions = [
         label: "Yes",
         value: "yes",
         safety: true,
-        rec: "Please seek urgent medical help now. Contact your local emergency number or ask someone nearby to help."
+        rec: "Please seek medical help to address your pain. Contact your local emergency number or ask someone nearby to help."
       },
       {
         label: "No",
@@ -250,7 +250,7 @@ const questions = [
       {
         label: "Not sure",
         value: "unsure",
-        rec: "If you're unsure how serious it is, it's safer to ask someone for medical help.",
+        rec: "If you're unsure how serious your pain is, it's safer to ask someone for medical help.",
         priority: 1
       }
     ]
@@ -316,25 +316,25 @@ const questions = [
       {
         label: "Scratchy or tight clothes",
         value: "clothes",
-        rec: "Loosen it, change it, or put something soft between it and your skin.",
+        rec: "Loosen your clothes. If possible, change them or put something soft between them and your skin.",
         priority: 2
       },
       {
         label: "Too hot",
         value: "hot",
-        rec: "Remove a layer if possible, find some fresh air, or cool your wrists with water.",
+        rec: "Remove a layer of clothes if possible, find some fresh air, or cool your wrists with water.",
         priority: 2
       },
       {
         label: "Too cold",
         value: "cold",
-        rec: "Try a warm layer, a blanket, or a warm drink.",
+        rec: "Try a warm layer of clothes, a blanket, or a warm drink.",
         priority: 2
       },
       {
         label: "Uncomfortable touch or pressure",
         value: "touch",
-        rec: "Move away from the source of discomfort. Give your body some space.",
+        rec: "Move away from the source of tactile/pressure discomfort. Give your body some space.",
         priority: 2
       },
       {
@@ -393,7 +393,7 @@ const questions = [
       {
         label: "Strong or unpleasant smells",
         value: "smells",
-        rec: "Move away from the source if possible. Fresh air or a familiar comfortable mask might help.",
+        rec: "Move away from the source of strong/unpleasant smells if possible. Fresh air or a familiar comfortable mask might help.",
         priority: 2
       },
       {
@@ -433,7 +433,7 @@ const questions = [
       {
         label: "Yes",
         value: "yes",
-        rec: "You can simply say: I'm feeling overwhelmed. I need a little quiet.",
+        rec: "You can reach for a safe person and simply say: I'm feeling overwhelmed. I need a little quiet.",
         priority: 2
       },
       {
@@ -558,7 +558,7 @@ const questions = [
       {
         label: "Yes",
         value: "yes",
-        rec: "Ask someone or check your bag. Anything accessible and comfortable is okay.",
+        rec: "Ask someone for a snack or check your bag and search for any. Anything accessible and comfortable is okay.",
         priority: 3
       },
       {
@@ -625,7 +625,7 @@ const questions = [
       {
         label: "Yes",
         value: "yes",
-        rec: "Do that first. The rest can wait for a little while.",
+        rec: "Lie down or sit somewhere comfortable for 10 minutes first. The rest can wait for a little while.",
         priority: 3
       },
       {
@@ -708,7 +708,7 @@ const questions = [
       {
         label: "Tummy",
         value: "tummy",
-        rec: "Find a comfortable position. Gentle warmth may help if it feels pleasant.",
+        rec: "Find a comfortable position. Gentle warmth on your tummy may help if it feels pleasant.",
         priority: 3
       },
       {
@@ -736,7 +736,7 @@ const questions = [
         label: "Yes",
         value: "yes",
         safety: true,
-        rec: "Please seek urgent medical help now. Contact your local emergency number or ask someone nearby to help."
+        rec: "Please seek urgent medical help to address the pain. Contact your local emergency number or ask someone nearby to help."
       },
       {
         label: "No",
@@ -747,7 +747,7 @@ const questions = [
       {
         label: "Not sure",
         value: "unsure",
-        rec: "If you're unsure how serious it is, ask someone for medical help.",
+        rec: "If you're unsure how serious the pain is, ask someone for medical help.",
         priority: 1
       }
     ]
@@ -876,7 +876,7 @@ const questions = [
       {
         label: "With someone",
         value: "company",
-        rec: "You can tell them what would help: quiet, a hug, or just sitting nearby.",
+        rec: "You can tell a friend or another safe person what would help: quiet, a hug, or just sitting nearby.",
         priority: 4
       },
       {
@@ -916,18 +916,18 @@ const questions = [
     id: "C4a",
     modes: ["slow"],
     when: a => ["yes", "unsure"].includes(a.C4),
-    text: "Do you feel at risk of acting on these thoughts, or are you unsure you can keep yourself safe right now?",
+    text: "Do you feel at risk of acting on self-harm thoughts, or are you unsure you can keep yourself safe right now?",
     options: [
       {
         label: "Yes",
         value: "yes",
         safety: true,
-        rec: "Your safety matters more than finishing this check-in. Please reach out to someone you trust and ask them to stay with you. Move away from anything you could use to hurt yourself. If you might act on these thoughts, contact your local emergency number or go to the nearest emergency department now."
+        rec: "Your safety matters more than finishing this check-in. Please reach out to someone you trust and ask them to stay with you. Move away from anything you could use to hurt yourself. If you might act on self-harm thoughts, contact your local emergency number or go to the nearest emergency department now."
       },
       {
         label: "No",
         value: "no",
-        rec: "Thank you for telling me. You don't have to handle these thoughts alone. Consider reaching out to someone you trust or a mental health professional today.",
+        rec: "Thank you for telling me. You don't have to handle self-harm thoughts alone. Consider reaching out to someone you trust or a mental health professional today.",
         priority: 1
       },
       {
