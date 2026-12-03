@@ -1363,8 +1363,8 @@ body.little-mode .dialogue-number {
 
 .flower-center-button {
   position: absolute;
- top: calc(50% - 2px);
-left: calc(50% - 2px);
+ top: calc(50% - 4px);
+left: calc(50% - 4px);
   width: 25%;
   aspect-ratio: 1;
   display: flex;
@@ -1429,13 +1429,13 @@ left: calc(50% - 2px);
 }
 
 .petal-upper-right {
-  top: 32%;
+  top: calc(32% - 2px);
   left: 77%;
   transform: translate(-50%, -50%);
 }
 
 .petal-lower-right {
-  top: 70%;
+  top: calc(70% + 3px);
   left: 70%;
   transform: translate(-50%, -50%);
 }
@@ -1447,7 +1447,7 @@ left: calc(50% - 2px);
 }
 
 .petal-upper-left {
-  top: 32%;
+  top: calc(32% - 2px);
   left: 23%;
   transform: translate(-50%, -50%);
 }
@@ -1455,13 +1455,13 @@ left: calc(50% - 2px);
 /* Four-petal positions */
 
 .petal-right {
-  top: 50%;
+  top: caalc(50% + 3px);
   left: 82%;
   transform: translate(-50%, -50%);
 }
 
 .petal-bottom {
-  top: 83%;
+  top: calc(83% - 2px);
   left: 50%;
   transform: translate(-50%, -50%);
 }
