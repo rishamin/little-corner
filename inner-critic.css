@@ -1347,3 +1347,19 @@ body.little-mode .pat-heart {
   display: block;
   margin: 0 auto;
 }
+
+/* LITTLE MODE — THOUGHT GARDEN */
+
+body.little-mode .flower-card h3 {
+  font-size: 19px;
+}
+
+body.little-mode .flower-card p {
+  font-size: 13px;
+}
+
+body.little-mode .garden-dialogue p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
