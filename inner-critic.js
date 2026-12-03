@@ -392,32 +392,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "You are allowed to be a work in progress."
   ];
 
-  let kittenMessageIndex = 0;
-
-  if (kittenButton) {
-    kittenButton.addEventListener("click", () => {
-      kittenMessageIndex =
-        (kittenMessageIndex + 1) % kittenMessages.length;
-
-      if (kittenMessage) {
-        kittenMessage.textContent = kittenMessages[kittenMessageIndex];
-      }
-
-      // Update only the label. Do not replace button contents,
-      // otherwise the kitten/heart icon may disappear or shrink.
-      const patLabel = kittenButton.querySelector(".pat-label");
-
-      if (patLabel) {
-        patLabel.textContent = "One more pat";
-      }
-
-      kittenButton.classList.remove("pat-heart");
-      void kittenButton.offsetWidth;
-      kittenButton.classList.add("pat-heart");
-    });
-  }
-
-
   // ----------------------------------------
   // INITIAL STATE
   // ----------------------------------------
