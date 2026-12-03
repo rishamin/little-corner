@@ -126,35 +126,35 @@ button {
   gap: 14px;
   width: fit-content;
   max-width: 100%;
+  margin: 16px 0 28px;
   padding: 8px 12px;
-  background: var(--ic-surface);
-  border: 1px solid var(--ic-border);
+  background: var(--fb-surface);
+  border: 1px solid var(--fb-border);
   border-radius: 16px;
-  box-shadow: var(--ic-shadow);
+  box-shadow: var(--fb-shadow);
 }
 
 .mode-description {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  text-align: left;
 }
 
 .mode-title {
-  color: var(--ic-blue-dark);
-  font-size: 13px;
+  color: #89677b;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .mode-subtitle {
-  color: var(--ic-muted);
-  font-size: 11px;
+  color: var(--fb-muted);
+  font-size: 12px;
 }
 
 .mode-toggle {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   padding: 0;
   border: none;
   background: transparent;
@@ -162,9 +162,9 @@ button {
 }
 
 .toggle-label {
-  color: var(--ic-pink-dark);
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--fb-accent);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .toggle-indicator {
@@ -172,7 +172,7 @@ button {
   width: 43px;
   height: 24px;
   flex-shrink: 0;
-  background: #E4EAF0;
+  background: #e9e1e7;
   border-radius: 20px;
   transition: background 0.25s ease;
 }
@@ -191,7 +191,7 @@ button {
 }
 
 .mode-toggle[aria-pressed="true"] .toggle-indicator {
-  background: var(--ic-pink);
+  background: var(--fb-pink-dark);
 }
 
 .mode-toggle[aria-pressed="true"] .toggle-indicator::after {
@@ -200,10 +200,8 @@ button {
 
 .mode-toggle:focus-visible,
 .kitten-interaction:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--ic-pink);
+summary:focus-visible {
+  outline: 2px solid var(--fb-accent);
   outline-offset: 4px;
 }
 
