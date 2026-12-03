@@ -128,10 +128,10 @@ button {
   max-width: 100%;
   margin: 16px 0 28px;
   padding: 8px 12px;
-  background: var(--fb-surface);
-  border: 1px solid var(--fb-border);
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
   border-radius: 16px;
-  box-shadow: var(--fb-shadow);
+  box-shadow: var(--ic-shadow);
 }
 
 .mode-description {
@@ -141,13 +141,13 @@ button {
 }
 
 .mode-title {
-  color: #89677b;
+  color: var(--ic-blue-dark);
   font-size: 14px;
   font-weight: 700;
 }
 
 .mode-subtitle {
-  color: var(--fb-muted);
+  color: var(--ic-muted);
   font-size: 12px;
 }
 
@@ -162,7 +162,7 @@ button {
 }
 
 .toggle-label {
-  color: var(--fb-accent);
+  color: var(--ic-pink-dark);
   font-size: 12px;
   font-weight: 600;
 }
@@ -172,7 +172,7 @@ button {
   width: 43px;
   height: 24px;
   flex-shrink: 0;
-  background: #e9e1e7;
+  background: #E4EAF0;
   border-radius: 20px;
   transition: background 0.25s ease;
 }
@@ -191,7 +191,7 @@ button {
 }
 
 .mode-toggle[aria-pressed="true"] .toggle-indicator {
-  background: var(--fb-pink-dark);
+  background: var(--ic-pink);
 }
 
 .mode-toggle[aria-pressed="true"] .toggle-indicator::after {
@@ -200,8 +200,9 @@ button {
 
 .mode-toggle:focus-visible,
 .kitten-interaction:focus-visible,
+button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--fb-accent);
+  outline: 2px solid var(--ic-pink);
   outline-offset: 4px;
 }
 
