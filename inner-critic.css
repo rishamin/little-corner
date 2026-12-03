@@ -648,46 +648,11 @@ body.little-mode .welcome-card p {
   text-align: center;
 }
 
-.flower-trigger {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 190px;
-  aspect-ratio: 1;
-  margin: 0 auto 12px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.flower-trigger:hover {
-  transform: translateY(-5px);
-}
-
 .garden-flower {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.flower-center-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: var(--ic-blue-dark);
-  font-size: 13px;
-  font-weight: 700;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 .flower-card h3 {
@@ -1362,4 +1327,204 @@ body.little-mode .garden-dialogue p {
   font-size: 15px;
   line-height: 1.9;
 }
+body.little-mode .dialogue-text {
+  font-size: 15px;
+  line-height: 1.9;
+}
 
+body.little-mode .dialogue-response-label {
+  font-size: 14px;
+}
+
+body.little-mode .dialogue-number {
+  font-size: 12px;
+}
+
+/* ========================================
+   THOUGHT GARDEN — INTERACTIVE FLOWERS
+======================================== */
+
+.flower-stage {
+  position: relative;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1;
+  margin: 0 auto 12px;
+}
+
+.garden-flower {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Flower center */
+
+.flower-center-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-blue-dark);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.flower-center-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Petal buttons */
+
+.flower-petal {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ic-blue-dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(70, 90, 130, 0.13);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.flower-petal:hover {
+  background: #ffffff;
+  transform: scale(1.15);
+}
+
+.flower-petal:focus-visible,
+.flower-center-button:focus-visible {
+  outline: 2px solid var(--ic-blue-dark);
+  outline-offset: 3px;
+}
+
+/* Five-petal positions */
+
+.petal-top {
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.petal-upper-right {
+  top: 32%;
+  left: 77%;
+  transform: translate(-50%, -50%);
+}
+
+.petal-lower-right {
+  top: 70%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+}
+
+.petal-lower-left {
+  top: 70%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+}
+
+.petal-upper-left {
+  top: 32%;
+  left: 23%;
+  transform: translate(-50%, -50%);
+}
+
+/* Four-petal positions */
+
+.petal-right {
+  top: 50%;
+  left: 82%;
+  transform: translate(-50%, -50%);
+}
+
+.petal-bottom {
+  top: 83%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.petal-left {
+  top: 50%;
+  left: 18%;
+  transform: translate(-50%, -50%);
+}
+
+/* Keep hover scale without losing positioning */
+
+.petal-top:hover {
+  transform: translateX(-50%) scale(1.15);
+}
+
+.petal-upper-right:hover,
+.petal-lower-right:hover,
+.petal-lower-left:hover,
+.petal-upper-left:hover,
+.petal-right:hover,
+.petal-bottom:hover,
+.petal-left:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* Dialogue content */
+
+.dialogue-number {
+  margin: 0 0 5px;
+  color: var(--ic-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.dialogue-response-label {
+  margin: 16px 0 5px;
+  color: var(--ic-blue-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.dialogue-text {
+  margin: 0;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .flower-stage {
+    max-width: 115px;
+  }
+
+  .flower-petal {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+  }
+
+  .flower-center-button {
+    font-size: 8px;
+  }
+}
