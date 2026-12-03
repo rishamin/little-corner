@@ -1300,3 +1300,12 @@ body.little-mode .pat-heart {
     transition-duration: 0.01ms !important;
   }
 }
+/* THOUGHT GARDEN FLOWERS */
+
+.garden-flower {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
