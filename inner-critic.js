@@ -100,6 +100,111 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // ========================================
+// THOUGHT GARDEN — INTERACTIONS
+// ========================================
+
+const gardenGroups = {
+  1: {
+    title: "Perfectionism Attacks",
+    description: "When the inner critic demands too much, turns mistakes into failures, and makes self-worth depend on performance.",
+    little: "When your inner critic says you must be perfect and that mistakes are not allowed."
+  },
+
+  2: {
+    title: "Self-Criticism Attacks",
+    description: "When the inner critic uses guilt, rigid expectations, overwork, and harsh judgments to keep you under pressure.",
+    little: "When your inner critic uses guilt, rules, and harsh words to make you feel bad about yourself."
+  },
+
+  3: {
+    title: "Endangerment Attacks",
+    description: "When the inner critic makes the world feel more dangerous, creates urgency, and keeps anticipating threats.",
+    little: "When your inner critic makes everything feel dangerous and tells you to always be on guard."
+  }
+};
+
+const gardenDialogue = document.getElementById("garden-dialogue");
+const dialogueNumber = document.getElementById("dialogue-number");
+const dialogueTitle = document.getElementById("dialogue-title");
+const dialogueText = document.getElementById("dialogue-text");
+const dialogueResponseLabel = document.getElementById("dialogue-response-label");
+const dialogueClose = document.querySelector(".dialogue-close");
+
+function openGardenDialogue(title, text, number = "", isPattern = false) {
+  if (!gardenDialogue) return;
+
+  const littleMode = document.body.classList.contains("little-mode");
+
+  dialogueNumber.textContent = number;
+  dialogueTitle.textContent = title;
+  dialogueText.textContent = text;
+
+  dialogueResponseLabel.hidden = !isPattern;
+
+  if (isPattern) {
+    dialogueResponseLabel.textContent = littleMode
+      ? "A kinder thought"
+      : "A kinder response";
+  }
+
+  gardenDialogue.hidden = false;
+
+  gardenDialogue.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
+
+
+// Click on a petal
+
+document.querySelectorAll(".flower-petal").forEach((petal) => {
+  petal.addEventListener("click", () => {
+    const patternNumber = Number(petal.dataset.pattern);
+    const pattern = patternResponses[patternNumber];
+
+    if (!pattern) return;
+
+    const littleMode = document.body.classList.contains("little-mode");
+
+    openGardenDialogue(
+      pattern.title,
+      littleMode ? pattern.little : pattern.normal,
+      `PATTERN ${String(patternNumber).padStart(2, "0")}`,
+      true
+    );
+  });
+});
+
+
+// Click on a flower center
+
+document.querySelectorAll(".flower-center-button").forEach((center) => {
+  center.addEventListener("click", () => {
+    const group = gardenGroups[center.dataset.group];
+
+    if (!group) return;
+
+    const littleMode = document.body.classList.contains("little-mode");
+
+    openGardenDialogue(
+      group.title,
+      littleMode ? group.little : group.description,
+      "THOUGHT GARDEN",
+      false
+    );
+  });
+});
+
+
+// Close dialogue
+
+if (dialogueClose) {
+  dialogueClose.addEventListener("click", () => {
+    gardenDialogue.hidden = true;
+  });
+}
 
   // ----------------------------------------
   // PAUSE & NOTICE: STEP NAVIGATION
