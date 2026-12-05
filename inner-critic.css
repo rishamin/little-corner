@@ -1538,3 +1538,15 @@ left: calc(50% - 5px);
   background: var(--ic-blue-dark);
   transform: translateY(-1px);
 }
+
+/* Gentle hints */
+
+.form-hint {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  color: var(--ic-pink-dark);
+  background: var(--ic-pink-soft);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
