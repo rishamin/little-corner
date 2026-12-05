@@ -45,73 +45,115 @@ document.addEventListener("DOMContentLoaded", () => {
   const patternResponses = {
     1: {
       title: "Perfectionism",
-      normal: "You developed perfectionism as an attempt to gain safety, acceptance, and support. But perfection is an impossible standard, not a requirement for being safe. You are allowed to be human, make mistakes, and still deserve care.",
-      little: "You don't have to be perfect to be safe or loved. Everyone makes mistakes. You are still worthy of care."
+      description: "The belief that you must perform perfectly to be safe, accepted, or worthy of support.",
+      normal: "Aiming high is not the same as being flawless. Mistakes are a normal part of learning, and they say very little about your worth. Sometimes “good enough” is exactly the right place to stop.",
+      little: "You don't have to be perfect to be safe or loved. Everyone makes mistakes. You are still worthy of care.",
+      littleDescription: "Feeling like everything has to be perfect.",
+      kinder: "I don't have to be perfect to deserve love or support. I can make mistakes. A mistake doesn't make me bad. I can learn and still be kind to myself."
     },
     2: {
       title: "All-or-None Thinking",
-      normal: "Things do not have to be completely right or completely wrong. There is room for partial success, mixed feelings, uncertainty, and progress that is not perfect.",
-      little: "Things don't have to be all good or all bad. Something can be partly okay. You can make a small step."
+      description: "Seeing situations in extremes, as complete success or complete failure, with little room for nuance.",
+      normal: "Most situations sit somewhere in the middle. When you notice words like “always”, “never”, or “completely”, try asking what is partly true, partly working, or still possible.",
+      little: "Things don't have to be all good or all bad. Something can be partly okay. You can make a small step.",
+      littleDescription: "Thinking that one mistake means everything went wrong.",
+      kinder: "One hard moment doesn't mean everything is bad. Things can be mixed. Something can go wrong without everything going wrong."
     },
     3: {
-      title: "Self-Hate and Shame",
-      normal: "Shame often grows from being treated as though your needs, feelings, or mistakes make you unacceptable. You are not defective. You deserve kindness and respect, including from yourself.",
-      little: "You are not bad or broken. Having feelings and making mistakes doesn't make you unworthy."
+      title: "Self-Hate & Shame",
+      description: "Treating yourself as fundamentally bad, unacceptable, or undeserving of care because of your feelings or flaws.",
+      normal: "Shame says that you are the problem. It can help to look at the one specific thing that happened, and to speak to yourself the way you would speak to a friend going through the same.",
+      little: "You are not bad or broken. Having feelings and making mistakes doesn't make you unworthy.",
+      littleDescription: "Feeling like there is something wrong with you.",
+      kinder: "I am not a bad person for having big feelings. I can be upset, angry, or scared. I still deserve care. I don't have to be mean to myself."
     },
     4: {
-      title: "Worrying and Overthinking",
-      normal: "Endless thinking can feel like preparation or protection, but it rarely creates the certainty you are looking for. You can pause, return to the present, and respond to problems when they actually arise.",
-      little: "You don't have to solve everything right now. You can take a break from thinking and come back to today."
+      title: "Overthinking & Worry",
+      description: "Repeatedly reviewing details, second-guessing decisions, anticipating problems, and trying to control uncertain outcomes.",
+      normal: "Going over something again and again can feel protective, but it rarely brings the certainty you are looking for. You can decide how much thinking is enough, write down what you can do today, and let the rest wait.",
+      little: "You don't have to solve everything right now. You can take a break from thinking and come back to today.",
+      littleDescription: "Thinking about the same thing again and again, trying to make sure nothing goes wrong.",
+      kinder: "I don't have to figure everything out right now. I can't control everything. I can do what I can and let the rest wait."
     },
     5: {
       title: "Unfair Comparisons",
-      normal: "Comparing your inside experience with someone else's outside appearance is unfair. You have different circumstances, resources, histories, and needs. Your progress does not have to look like anyone else's.",
-      little: "You don't have to be like someone else. Your life and your needs are different. Your own progress counts."
+      description: "Comparing yourself unfavorably with other people or with your own moments of highest performance.",
+      normal: "You know all of your own struggles, but you only see the polished parts of other people's lives. Different starting points lead to different paths. Your progress is best measured against where you were before.",
+      little: "You don't have to be like someone else. Your life and your needs are different. Your own progress counts.",
+      littleDescription: "Feeling like everyone else is doing better than you.",
+      kinder: "I don't know everything about other people's lives. I don't have to be at my best every day. I can have a hard day and still be doing okay."
     },
     6: {
       title: "Guilt",
-      normal: "Feeling guilty does not automatically mean you have done something wrong. You are allowed to have needs, say no, disappoint someone, and make choices that protect your wellbeing.",
-      little: "Feeling guilty doesn't always mean you did something bad. You are allowed to have needs and say no."
+      description: "Treating the feeling of guilt as proof that you have done something wrong or deserve punishment.",
+      normal: "Guilt is a signal to check whether something needs repairing. If it does, you can acknowledge it, make amends, and let it go. If it doesn't, the feeling can be there without being in charge.",
+      little: "Feeling guilty doesn't always mean you did something bad. You are allowed to have needs and say no.",
+      littleDescription: "Feeling guilty and thinking you must have done something bad.",
+      kinder: "Feeling guilty doesn't always mean I did something wrong. If I made a mistake, I can try to make it right. I don't have to punish myself forever."
     },
     7: {
       title: "Shoulding",
-      normal: "Rigid rules about what you should do can turn ordinary life into a constant test. Try replacing 'I should' with 'I would like to', 'I choose to', or 'It would help if'.",
-      little: "You don't have to do everything perfectly. You can choose what matters and take one step at a time."
+      description: "Using rigid internal rules and demands about what you should do, feel, or achieve.",
+      normal: "A “should” often hides a rule you never actually chose. Try asking what you want, need, or value here, and swap “I should” for “I'd like to” or “it would help if” when it fits.",
+      little: "You don't have to do everything perfectly. You can choose what matters and take one step at a time.",
+      littleDescription: "Feeling like you must do everything you tell yourself to do.",
+      kinder: "Maybe I don't have to say “I should”. I can ask what I want or need. Some things can wait."
     },
     8: {
       title: "Over-productivity",
-      normal: "Your worth is not measured by how much you accomplish. Rest is not a reward you have to earn. You are allowed to stop, recover, and have time that serves no productive purpose.",
-      little: "You are not a machine. You can rest even when your tasks aren't finished."
+      description: "Measuring your worth through constant activity, productivity, and achievement.",
+      normal: "Your value does not depend on how much you get done. Rest is part of how people keep going, not a prize for finishing everything. Some hours are allowed to simply be yours.",
+      little: "You are not a machine. You can rest even when your tasks aren't finished.",
+      littleDescription: "Feeling like you always have to be doing something useful.",
+      kinder: "I am a person, not a machine. I can rest and play. I don't have to earn every break."
     },
     9: {
       title: "Harsh Judgments",
-      normal: "Harsh labels do not help you understand yourself or other people. Try describing what happened without turning it into a judgment about someone's entire character.",
-      little: "You don't need to call yourself names. One mistake doesn't describe who you are."
+      description: "Using insults, labels, and harsh judgments toward yourself or others.",
+      normal: "Labels like “stupid” or “worthless” don't tell you anything useful. Try describing what happened in plain words, then ask what you might do differently next time, without insulting anyone, including yourself.",
+      little: "You don't need to call yourself names. One mistake doesn't describe who you are.",
+      littleDescription: "Calling yourself names or treating yourself harshly.",
+      kinder: "I don't have to talk to myself like a bully. I can be upset about something without being cruel to myself or anyone else."
     },
     10: {
       title: "Catastrophizing",
-      normal: "Fear can make a possible danger feel certain and immediate. Try separating what you know from what you fear might happen. You can prepare for realistic risks without treating every possibility as a disaster.",
-      little: "A scary possibility is not the same as something that is happening. Try to look at what you know right now."
+      description: "Imagining the worst possible outcome, exaggerating danger, or interpreting ordinary discomfort as a sign of disaster.",
+      normal: "Fear can make the worst case feel certain. Try separating what you know from what you are imagining, and ask what is most likely, and what you could do if something harder did happen.",
+      little: "A scary possibility is not the same as something that is happening. Try to look at what you know right now.",
+      littleDescription: "Imagining that something terrible is about to happen.",
+      kinder: "I feel scared, but that doesn't mean something bad is happening. A scary thought is not a prediction. I can look at what is really here."
     },
     11: {
       title: "Negative Focus",
-      normal: "When you are frightened or overwhelmed, your attention may lock onto what is wrong. This does not mean that everything is wrong. Gently make room for neutral and positive information too.",
-      little: "Your mind may notice only the bad things right now. That doesn't mean the good or ordinary things have disappeared."
+      description: "Focusing repeatedly on what is wrong while overlooking positive qualities, accomplishments, and experiences.",
+      normal: "When you are stressed, your attention can stick to what is wrong. Slowly widen it: what is neutral, ordinary, or even pleasant right now? Noticing those things doesn't deny the difficult ones.",
+      little: "Your mind may notice only the bad things right now. That doesn't mean the good or ordinary things have disappeared.",
+      littleDescription: "Seeing only the bad things and forgetting everything else.",
+      kinder: "Not everything is bad. I can notice one thing I like, one thing I did, or one small thing that feels nice. The good things count too."
     },
     12: {
       title: "Time Urgency",
-      normal: "Not everything needs to happen immediately. Slowing down does not make you lazy or irresponsible. You can choose a realistic pace and allow yourself time to think.",
-      little: "You don't have to hurry all the time. You are allowed to do things slowly."
+      description: "Feeling that everything must be done immediately, even when there is no actual emergency.",
+      normal: "A sense of hurry can show up even when nothing is truly urgent. Check whether there is a real deadline. If there isn't, you can choose a slower pace and let your body catch up.",
+      little: "You don't have to hurry all the time. You are allowed to do things slowly.",
+      littleDescription: "Feeling like you have to hurry all the time.",
+      kinder: "I don't have to rush. I can slow down. Not everything needs to happen right now."
     },
     13: {
       title: "Performance Anxiety",
-      normal: "Anxiety about doing something badly can make it harder to begin. You do not need to guarantee a good result before trying. You can do something imperfectly, learn, and adjust as you go.",
-      little: "You don't have to know how to do everything before you start. It's okay to learn while doing."
+      description: "Becoming so afraid of failure, judgment, or criticism that it becomes difficult to begin or complete tasks.",
+      normal: "Fear of getting it wrong can make starting feel impossible. Make the first step small and imperfect on purpose. You can improve something once it exists.",
+      little: "You don't have to know how to do everything before you start. It's okay to learn while doing.",
+      littleDescription: "Feeling too scared to start because you might get something wrong.",
+      kinder: "I don't have to do it perfectly. I can start small. Being scared doesn't mean I can't try. I don't have to listen to every fear."
     },
     14: {
-      title: "Perseverating About Being Attacked",
-      normal: "Expecting criticism or attack can be a learned way of staying alert in unsafe environments. But you do not have to anticipate every possible reaction. You can notice what is happening now and decide how to respond.",
-      little: "You don't have to guess what everyone might say or do. You can look at what is happening now and choose what to do next."
+      title: "Fear of Being Attacked",
+      description: "Expecting other people to behave like past bullies or critics, even when there is no clear evidence of a current threat.",
+      normal: "If people have hurt or criticized you before, your mind may expect it again. You can notice what is actually happening now, look for signs of safety as well as warning signs, and take your time deciding whom to trust.",
+      little: "You don't have to guess what everyone might say or do. You can look at what is happening now and choose what to do next.",
+      littleDescription: "Expecting people to hurt you because someone hurt you before.",
+      kinder: "Not everyone is like the people who hurt me. I can take my time getting to know someone. I can notice when I feel safe, too."
     }
   };
 
@@ -203,6 +245,17 @@ function refreshGardenDialogue() {
   }
 }
 
+// Give every petal a real name (screen readers and hover tooltip)
+
+document.querySelectorAll(".flower-petal").forEach((petal) => {
+  const pattern = patternResponses[Number(petal.dataset.pattern)];
+
+  if (pattern) {
+    petal.setAttribute("aria-label", `Pattern ${petal.dataset.pattern}: ${pattern.title}`);
+    petal.title = pattern.title;
+  }
+});
+  
 // Click on a petal
 
 document.querySelectorAll(".flower-petal").forEach((petal) => {
@@ -310,6 +363,7 @@ function showStep(stepNumber, moveView = true) {
   // ----------------------------------------
 
   const thoughtButtons = document.querySelectorAll("[data-thought]");
+  thoughtButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
   const customThoughtInput = document.getElementById("custom-thought");
   const step1Next = document.getElementById("step-1-next");
   const thoughtHint = document.getElementById("thought-hint");
@@ -656,19 +710,64 @@ function restartCheckin() {
   // EXPLORE ALL PATTERNS
   // ----------------------------------------
 
-  const patternCards = document.querySelectorAll(".pattern-card");
+  function buildCardVersion(className, descriptionText, headingText, bodyText) {
+    const wrapper = document.createElement("div");
+    wrapper.className = className;
 
-  patternCards.forEach(card => {
-    const summary = card.querySelector("summary");
+    const description = document.createElement("p");
+    description.className = "pattern-description";
+    description.textContent = descriptionText;
 
-    if (!summary) return;
+    const heading = document.createElement("h4");
+    heading.textContent = headingText;
 
-    summary.addEventListener("click", () => {
-      // Native <details> handles opening and closing.
-      // This listener is intentionally kept lightweight.
+    const body = document.createElement("p");
+    body.textContent = bodyText;
+
+    wrapper.append(description, heading, body);
+    return wrapper;
+  }
+
+  const patternList = document.getElementById("pattern-list");
+
+  if (patternList) {
+    Object.keys(patternResponses).forEach((key) => {
+      const number = Number(key);
+      const pattern = patternResponses[number];
+
+      const card = document.createElement("details");
+      card.className = `pattern-card ${number <= 9 ? "blue-card" : "pink-card"}`;
+      card.id = `pattern-${number}`;
+      card.dataset.pattern = String(number);
+
+      const summary = document.createElement("summary");
+
+      const numberEl = document.createElement("span");
+      numberEl.className = "pattern-number";
+      numberEl.textContent = String(number).padStart(2, "0");
+
+      const titleEl = document.createElement("span");
+      titleEl.className = "pattern-title";
+      titleEl.textContent = pattern.title;
+
+      const arrowEl = document.createElement("span");
+      arrowEl.className = "pattern-arrow";
+      arrowEl.setAttribute("aria-hidden", "true");
+      arrowEl.textContent = "⌄";
+
+      summary.append(numberEl, titleEl, arrowEl);
+
+      const content = document.createElement("div");
+      content.className = "pattern-content";
+      content.append(
+        buildCardVersion("normal-text", pattern.description, "A more balanced response", pattern.normal),
+        buildCardVersion("little-text", pattern.littleDescription, "A kinder thought", pattern.kinder)
+      );
+
+      card.append(summary, content);
+      patternList.appendChild(card);
     });
-  });
-
+  }
 
   // ----------------------------------------
   // KITTEN COMPANION
