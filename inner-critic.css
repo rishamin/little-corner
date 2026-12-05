@@ -1108,18 +1108,9 @@ body.little-mode .kitten-message {
   padding: 14px 17px;
 }
 
-body.little-mode .kitten-message p {
-  font-size: 14px;
-  line-height: 1.8;
-}
-
 body.little-mode .kitten-interaction {
   padding: 9px 13px;
   font-size: 12px;
-}
-
-body.little-mode .pat-heart {
-  font-size: 18px;
 }
 
 
