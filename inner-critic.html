@@ -137,7 +137,7 @@
           </button>
 
           <button class="thought-option" type="button"
-            data-thought="I have hurt someone. Everything is my fault."
+            data-thought="Everything is my fault."
             data-patterns="6,9">
             "Everything is my fault."
           </button>
@@ -172,7 +172,10 @@
           rows="3"
           placeholder="Write your thought here..."
         ></textarea>
-
+        <p class="form-hint" id="thought-hint" role="status" hidden>
+          <span class="normal-text">Pick a thought above, or write your own. Take your time.</span>
+          <span class="little-text">Pick one, or write your own. No rush.</span>
+        </p>
         <div class="checkin-actions">
           <button class="primary-button" id="step-1-next" type="button">
             Continue
@@ -204,7 +207,10 @@
         <div class="selected-thought" id="selected-thought">
           Your selected thought will appear here.
         </div>
-
+        <p class="form-hint" id="pattern-suggestion" hidden>
+          <span class="normal-text">We picked a few patterns that often go with this thought. Change them however you like.</span>
+          <span class="little-text">I picked a few for you. You can change them.</span>
+        </p>
         <div class="pattern-options" id="pattern-options">
 
           <label class="pattern-option">
@@ -286,7 +292,10 @@
         <p class="selection-hint little-text">
           A thought can fit in a few places. That's okay.
         </p>
-
+        <p class="form-hint" id="pattern-hint" role="status" hidden>
+          <span class="normal-text">Choose at least one that sounds a little familiar. It doesn't have to be exact.</span>
+          <span class="little-text">Pick one that sounds a little like it. It doesn't have to be exact.</span>
+        </p>
         <div class="checkin-actions">
           <button class="secondary-button" id="step-2-back" type="button">
             Back
@@ -379,7 +388,10 @@
           </label>
 
         </div>
-
+        <p class="form-hint" id="choice-hint" role="status" hidden>
+          <span class="normal-text">Choose whichever feels closest. There's no wrong answer.</span>
+          <span class="little-text">Pick whichever feels closest. No wrong answers.</span>
+        </p>
  <div class="final-response" id="final-response" hidden>
   <!-- A response will be inserted here by JavaScript. -->
 </div>
