@@ -1375,7 +1375,7 @@ left: calc(50% - 5px);
   border-radius: 50%;
   background: rgba(94, 125, 155, 0.08);
   color: var(--ic-blue-dark);
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 900;
   cursor: pointer;
   transform: translate(-50%, -50%);
