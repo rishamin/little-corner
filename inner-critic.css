@@ -1528,3 +1528,22 @@ left: calc(50% - 5px);
     font-size: 8px;
   }
 }
+/* RESTART BUTTON */
+
+.restart-button {
+  display: block;
+  margin: 28px auto 0;
+  padding: 11px 20px;
+  border: 1px solid #ead3df;
+  border-radius: 22px;
+  background: var(--ic-blue);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  background: var(--ic-blue-dark);
+  transform: translateY(-1px);
+}
