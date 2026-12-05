@@ -228,35 +228,58 @@ if (dialogueClose) {
     "Choose what helps"
   ];
 
-  function showStep(stepNumber) {
-    currentStep = stepNumber;
+function showStep(stepNumber) {
+  currentStep = stepNumber;
 
-    steps.forEach((step, index) => {
-      if (!step) return;
+  const activeStep = steps[stepNumber - 1];
 
-      const isActive = index + 1 === stepNumber;
-      step.hidden = !isActive;
-      step.setAttribute("aria-hidden", String(!isActive));
-    });
+  // Show the next step before moving focus
+  if (activeStep) {
+    activeStep.hidden = false;
+    activeStep.setAttribute("aria-hidden", "false");
 
-    if (progressFill) {
-      progressFill.style.width = `${stepNumber * 25}%`;
-    }
+    const focusTarget = activeStep.querySelector(
+      "h2, h3, h4, button, input, textarea"
+    );
 
-    if (progressLabel) {
-      progressLabel.textContent =
-        `Step ${stepNumber} of 4 · ${stepLabels[stepNumber - 1]}`;
-    }
+    if (focusTarget) {
+      if (!focusTarget.hasAttribute("tabindex") &&
+          !["BUTTON", "INPUT", "TEXTAREA"].includes(focusTarget.tagName)) {
+        focusTarget.setAttribute("tabindex", "-1");
+      }
 
-    const activeStep = steps[stepNumber - 1];
-
-    if (activeStep) {
-      activeStep.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
+      focusTarget.focus({ preventScroll: true });
     }
   }
+
+  // Hide all inactive steps after moving focus
+  steps.forEach((step, index) => {
+    if (!step) return;
+
+    const isActive = index + 1 === stepNumber;
+
+    if (!isActive) {
+      step.hidden = true;
+      step.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  if (progressFill) {
+    progressFill.style.width = `${stepNumber * 25}%`;
+  }
+
+  if (progressLabel) {
+    progressLabel.textContent =
+      `Step ${stepNumber} of 4 · ${stepLabels[stepNumber - 1]}`;
+  }
+
+  if (activeStep) {
+    activeStep.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+}
 
 
   // ----------------------------------------
@@ -452,9 +475,21 @@ if (dialogueClose) {
         const littleText = document.createElement("p");
         littleText.className = "little-text";
         littleText.textContent = response.little;
+finalResponse.append(normalText, littleText);
 
-        finalResponse.append(normalText, littleText);
-        finalResponse.hidden = false;
+// Create Restart button
+const restartButton = document.createElement("button");
+restartButton.className = "restart-button";
+restartButton.id = "restart-checkin";
+restartButton.type = "button";
+restartButton.textContent = "Restart";
+
+finalResponse.appendChild(restartButton);
+
+restartButton.addEventListener("click", restartCheckin);
+
+finalResponse.hidden = false;
+        
       }
       // Move the result outside Step 4
       if (finalResponse) {
@@ -486,7 +521,57 @@ if (dialogueClose) {
     });
   }
 
+// ----------------------------------------
+// RESTART CHECK-IN
+// ----------------------------------------
 
+function restartCheckin() {
+  // Reset selected data
+  selectedThought = "";
+  selectedPatterns = [];
+
+  // Reset thought buttons
+  thoughtButtons.forEach(button => {
+    button.classList.remove("selected");
+    button.setAttribute("aria-pressed", "false");
+  });
+
+  // Clear custom thought
+  if (customThoughtInput) {
+    customThoughtInput.value = "";
+  }
+
+  // Reset pattern checkboxes
+  patternCheckboxes.forEach(checkbox => {
+    checkbox.checked = false;
+  });
+
+  // Reset response choices
+  document.querySelectorAll('input[name="response-choice"]').forEach(input => {
+    input.checked = false;
+  });
+
+  // Reset final response
+  if (finalResponse) {
+    finalResponse.hidden = true;
+    finalResponse.innerHTML = "";
+
+    // Return result container to its original position
+    if (steps[3]) {
+      steps[3].appendChild(finalResponse);
+    }
+  }
+
+  // Reset finish button
+  if (finishButton) {
+    finishButton.textContent = "Finished";
+    finishButton.disabled = false;
+  }
+
+  // Return to Step 1
+  showStep(1);
+}
+  
   // ----------------------------------------
   // EXPLORE ALL PATTERNS
   // ----------------------------------------
