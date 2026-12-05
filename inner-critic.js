@@ -456,9 +456,26 @@ if (dialogueClose) {
         finalResponse.append(normalText, littleText);
         finalResponse.hidden = false;
       }
+      // Move the result outside Step 4
+      if (finalResponse) {
+        steps[3].insertAdjacentElement("afterend", finalResponse);
+        finalResponse.hidden = false;
+      }
 
-      finishButton.textContent = "Finished";
-      finishButton.disabled = true;
+      // Hide Step 4 completely
+      if (steps[3]) {
+        steps[3].hidden = true;
+        steps[3].setAttribute("aria-hidden", "true");
+      }
+
+      // Mark the check-in as complete
+      if (progressFill) {
+        progressFill.style.width = "100%";
+      }
+
+      if (progressLabel) {
+        progressLabel.textContent = "Reflection complete";
+      }
 
       if (finalResponse) {
         finalResponse.scrollIntoView({
