@@ -9,16 +9,16 @@
   --ic-surface-blue: #F2F7FC;
   --ic-surface-pink: #FBF0F5;
 
-  --ic-blue: #6685A5;
+  --ic-blue: #58779A;
   --ic-blue-dark: #526F91;
   --ic-blue-soft: #DCEAF5;
 
-  --ic-pink: #B6819B;
-  --ic-pink-dark: #A36F8B;
+  --ic-pink: #98607D;
+  --ic-pink-dark: #8F5876;
   --ic-pink-soft: #F6E5EE;
 
-  --ic-text: #64788E;
-  --ic-muted: #8A9BAD;
+  --ic-text: #566B82;
+  --ic-muted: #5F7288;
   --ic-border: #DCE6F0;
 
   --ic-shadow: 0 5px 20px rgba(94, 125, 155, 0.08);
@@ -453,7 +453,7 @@ body.little-mode .welcome-card p {
 }
 
 #custom-thought::placeholder {
-  color: #A8B5C3;
+  color: #6B7F94;
 }
 
 .selected-thought {
@@ -951,7 +951,7 @@ body.little-mode .group-heading h3 {
 .closing-card p {
   max-width: 560px;
   margin: 0 auto;
-  color: #70859B;
+  color: #4F6379;
   font-size: 13px;
   line-height: 1.9;
 }
@@ -975,7 +975,7 @@ body.little-mode .closing-card h2 {
 }
 
 body.little-mode .closing-card p {
-  color: #92778A;
+  color: #4F6379;
   font-size: 15px;
   line-height: 1.95;
 }
@@ -1054,7 +1054,7 @@ body.little-mode .closing-card p {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: #806C8B;
+  color: #6F5A7C;
   font-size: 12px;
   line-height: 1.65;
   text-align: center;
@@ -1132,7 +1132,7 @@ body.little-mode .kitten-interaction {
 
 .critic-footer p {
   margin: 9px 0 0;
-  color: #A2AFBD;
+  color: var(--ic-muted);
   font-size: 10px;
 }
 
@@ -1186,35 +1186,6 @@ body.little-mode .kitten-interaction {
 
   .thought-option {
     min-height: 50px;
-  }
-
-  .garden-group {
-    padding: 19px 16px;
-  }
-
-  .garden-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .garden-item {
-    min-height: 57px;
-    padding: 9px;
-    gap: 7px;
-    font-size: 10px;
-  }
-
-  .group-heading {
-    gap: 10px;
-  }
-
-  .group-heading h3 {
-    font-size: 20px;
-  }
-
-  .group-count {
-    width: 38px;
-    height: 38px;
   }
 
   .pattern-card summary {
@@ -1549,4 +1520,96 @@ left: calc(50% - 5px);
   border-radius: 12px;
   font-size: 13px;
   line-height: 1.6;
+}
+
+/* ========================================
+   READABILITY: minimum text sizes
+======================================== */
+
+/* small uppercase labels: 12px */
+.eyebrow,
+.section-eyebrow,
+.progress-label,
+.dialogue-number,
+.pattern-number,
+.mode-subtitle,
+.toggle-label {
+  font-size: 12px;
+}
+
+/* text people actually read: 14px */
+.step-heading p,
+.thought-option,
+.custom-thought-label,
+.pattern-option,
+.response-choice,
+.pattern-description,
+.primary-button,
+.secondary-button {
+  font-size: 14px;
+}
+
+/* supporting text: 13px */
+.selection-hint,
+.flower-card p,
+.kitten-message p,
+.kitten-interaction,
+.footer-home-link,
+.critic-footer p,
+.dialogue-response-label,
+.dialogue-text {
+  font-size: 13px;
+}
+
+/* flowers: bigger tap targets */
+.flower-petal {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .pattern-title { font-size: 13px; }
+  .kitten-message p,
+  .kitten-interaction { font-size: 12px; }
+}
+
+@media (max-width: 600px) {
+  .flower-petal {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  .flower-center-button { font-size: 14px; }
+  .flower-card p { font-size: 12px; }
+}
+
+/* Support and source notes */
+
+.support-note {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  padding: 18px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--ic-border);
+  border-radius: 18px;
+}
+
+.support-note .support-title {
+  margin: 0 0 6px;
+  color: var(--ic-blue-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.support-note p {
+  margin: 0;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body.little-mode .support-note p {
+  font-size: 15px;
 }
