@@ -1429,7 +1429,7 @@ left: calc(50% - 4px);
 }
 
 .petal-upper-right {
-  top: calc(32% - 4px);
+  top: calc(32% - 7px);
   left: 77%;
   transform: translate(-50%, -50%);
 }
@@ -1441,13 +1441,13 @@ left: calc(50% - 4px);
 }
 
 .petal-lower-left {
-  top: calc (70% + 2px);
+  top: calc(70% + 2px);
   left: 30%;
   transform: translate(-50%, -50%);
 }
 
 .petal-upper-left {
-  top: calc(32% - 4px);
+  top: calc(32% - 7px);
   left: 23%;
   transform: translate(-50%, -50%);
 }
@@ -1455,14 +1455,14 @@ left: calc(50% - 4px);
 /* Four-petal positions */
 
 .petal-right {
-  top: calc(50% + 3px);
+  top: calc(50% + 5px);
   left: 82%;
   transform: translate(-50%, -50%);
 }
 
 .petal-bottom {
   top: calc(83% - 2px);
-  left: calc (50% - 2px);
+  left: calc(50% - 2px);
   transform: translate(-50%, -50%);
 }
 
