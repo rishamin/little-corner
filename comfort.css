@@ -669,3 +669,32 @@ body.dimmed::after {
 .kitten-nap.awake .nap-kitten {
   transform: scale(1.08);
 }
+/* Support and source notes */
+
+.support-note {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  padding: 18px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--ic-border);
+  border-radius: 18px;
+}
+
+.support-note .support-title {
+  margin: 0 0 6px;
+  color: var(--ic-blue-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.support-note p {
+  margin: 0;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+body.little-mode .support-note p {
+  font-size: 15px;
+}
