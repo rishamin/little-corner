@@ -5,13 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------------------
 
   const littleModeToggle = document.getElementById("little-mode-toggle");
+  const LITTLE_MODE_KEY = "littleOnesHaven_littleMode";
 
-  if (littleModeToggle) {
-    littleModeToggle.addEventListener("click", () => {
-      const enabled = !document.body.classList.contains("little-mode");
+  function setLittleMode(enabled) {
+    document.body.classList.toggle("little-mode", enabled);
 
-      document.body.classList.toggle("little-mode", enabled);
-
+    if (littleModeToggle) {
       littleModeToggle.setAttribute("aria-pressed", String(enabled));
 
       const toggleLabel = littleModeToggle.querySelector(".toggle-label");
@@ -19,6 +18,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (toggleLabel) {
         toggleLabel.textContent = enabled ? "Turn off" : "Turn on";
       }
+    }
+
+    try {
+      localStorage.setItem(LITTLE_MODE_KEY, enabled ? "on" : "off");
+    } catch (error) {}
+  }
+
+  // Вспоминаем выбор с прошлого раза
+  try {
+    if (localStorage.getItem(LITTLE_MODE_KEY) === "on") setLittleMode(true);
+  } catch (error) {}
+
+  if (littleModeToggle) {
+    littleModeToggle.addEventListener("click", () => {
+      setLittleMode(!document.body.classList.contains("little-mode"));
+      refreshGardenDialogue();
     });
   }
 
@@ -131,10 +146,33 @@ const dialogueText = document.getElementById("dialogue-text");
 const dialogueResponseLabel = document.getElementById("dialogue-response-label");
 const dialogueClose = document.querySelector(".dialogue-close");
 
-function openGardenDialogue(title, text, number = "", isPattern = false) {
+let openedDialogue = null; // что сейчас открыто: { kind, id }
+
+function showGardenDialogue(kind, id, shouldScroll) {
   if (!gardenDialogue) return;
 
   const littleMode = document.body.classList.contains("little-mode");
+  let title, text, number, isPattern;
+
+  if (kind === "pattern") {
+    const pattern = patternResponses[id];
+    if (!pattern) return;
+
+    title = pattern.title;
+    text = littleMode ? pattern.little : pattern.normal;
+    number = `PATTERN ${String(id).padStart(2, "0")}`;
+    isPattern = true;
+  } else {
+    const group = gardenGroups[id];
+    if (!group) return;
+
+    title = group.title;
+    text = littleMode ? group.little : group.description;
+    number = "THOUGHT GARDEN";
+    isPattern = false;
+  }
+
+  openedDialogue = { kind, id };
 
   dialogueNumber.textContent = number;
   dialogueTitle.textContent = title;
@@ -150,53 +188,36 @@ function openGardenDialogue(title, text, number = "", isPattern = false) {
 
   gardenDialogue.hidden = false;
 
-  gardenDialogue.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
+  if (shouldScroll) {
+    gardenDialogue.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
 }
 
+// Вызывается при переключении Little Mode: обновляет открытое окошко
+function refreshGardenDialogue() {
+  if (openedDialogue && gardenDialogue && !gardenDialogue.hidden) {
+    showGardenDialogue(openedDialogue.kind, openedDialogue.id, false);
+  }
+}
 
 // Click on a petal
 
 document.querySelectorAll(".flower-petal").forEach((petal) => {
   petal.addEventListener("click", () => {
-    const patternNumber = Number(petal.dataset.pattern);
-    const pattern = patternResponses[patternNumber];
-
-    if (!pattern) return;
-
-    const littleMode = document.body.classList.contains("little-mode");
-
-    openGardenDialogue(
-      pattern.title,
-      littleMode ? pattern.little : pattern.normal,
-      `PATTERN ${String(patternNumber).padStart(2, "0")}`,
-      true
-    );
+    showGardenDialogue("pattern", Number(petal.dataset.pattern), true);
   });
 });
-
 
 // Click on a flower center
 
 document.querySelectorAll(".flower-center-button").forEach((center) => {
   center.addEventListener("click", () => {
-    const group = gardenGroups[center.dataset.group];
-
-    if (!group) return;
-
-    const littleMode = document.body.classList.contains("little-mode");
-
-    openGardenDialogue(
-      group.title,
-      littleMode ? group.little : group.description,
-      "THOUGHT GARDEN",
-      false
-    );
+    showGardenDialogue("group", Number(center.dataset.group), true);
   });
 });
-
 
 // Close dialogue
 
@@ -220,6 +241,8 @@ if (dialogueClose) {
   let currentStep = 1;
   let selectedThought = "";
   let selectedPatterns = [];
+  let selectedPatternHints = [];
+  let precheckedFor = "";
 
   const stepLabels = [
     "Notice the thought",
@@ -228,7 +251,7 @@ if (dialogueClose) {
     "Choose what helps"
   ];
 
-function showStep(stepNumber) {
+function showStep(stepNumber, moveView = true) {
   currentStep = stepNumber;
 
   const activeStep = steps[stepNumber - 1];
@@ -242,7 +265,7 @@ function showStep(stepNumber) {
       "h2, h3, h4, button, input, textarea"
     );
 
-    if (focusTarget) {
+      if (focusTarget && moveView) {
       if (!focusTarget.hasAttribute("tabindex") &&
           !["BUTTON", "INPUT", "TEXTAREA"].includes(focusTarget.tagName)) {
         focusTarget.setAttribute("tabindex", "-1");
@@ -273,7 +296,7 @@ function showStep(stepNumber) {
       `Step ${stepNumber} of 4 · ${stepLabels[stepNumber - 1]}`;
   }
 
-  if (activeStep) {
+  if (activeStep && moveView) {
     activeStep.scrollIntoView({
       behavior: "smooth",
       block: "nearest"
@@ -289,6 +312,13 @@ function showStep(stepNumber) {
   const thoughtButtons = document.querySelectorAll("[data-thought]");
   const customThoughtInput = document.getElementById("custom-thought");
   const step1Next = document.getElementById("step-1-next");
+  const thoughtHint = document.getElementById("thought-hint");
+  const selectedThoughtBox = document.getElementById("selected-thought");
+  const patternSuggestion = document.getElementById("pattern-suggestion");
+
+  function hideThoughtHint() {
+    if (thoughtHint) thoughtHint.hidden = true;
+  }
 
   thoughtButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -301,6 +331,13 @@ function showStep(stepNumber) {
       button.setAttribute("aria-pressed", "true");
 
       selectedThought = button.dataset.thought || "";
+
+      selectedPatternHints = (button.dataset.patterns || "")
+        .split(",")
+        .map(Number)
+        .filter(Boolean);
+
+      hideThoughtHint();
 
       if (customThoughtInput) {
         customThoughtInput.value = "";
@@ -317,11 +354,13 @@ function showStep(stepNumber) {
         });
 
         selectedThought = customThoughtInput.value.trim();
+        selectedPatternHints = [];
+        hideThoughtHint();
       }
     });
   }
 
-  if (step1Next) {
+    if (step1Next) {
     step1Next.addEventListener("click", () => {
       const customText = customThoughtInput?.value.trim();
 
@@ -329,11 +368,29 @@ function showStep(stepNumber) {
         selectedThought = customText;
       }
 
+      // Ничего не выбрано: мягкая подсказка вместо тишины
       if (!selectedThought.trim()) {
-        if (customThoughtInput) {
-          customThoughtInput.focus();
-        }
+        if (thoughtHint) thoughtHint.hidden = false;
         return;
+      }
+
+      // Показываем выбранную мысль на следующем шаге
+      if (selectedThoughtBox) {
+        selectedThoughtBox.textContent = `“${selectedThought}”`;
+      }
+
+      // Предвыбираем подходящие паттерны (только если мысль новая,
+      // чтобы не стирать то, что человек уже поменял вручную)
+      if (precheckedFor !== selectedThought) {
+        patternCheckboxes.forEach((checkbox) => {
+          checkbox.checked = selectedPatternHints.includes(Number(checkbox.value));
+        });
+
+        precheckedFor = selectedThought;
+      }
+
+      if (patternSuggestion) {
+        patternSuggestion.hidden = selectedPatternHints.length === 0;
       }
 
       showStep(2);
@@ -349,8 +406,15 @@ function showStep(stepNumber) {
     '#pattern-options input[type="checkbox"]'
   );
 
-  const step2Back = document.getElementById("step-2-back");
+    const step2Back = document.getElementById("step-2-back");
   const step2Next = document.getElementById("step-2-next");
+  const patternHint = document.getElementById("pattern-hint");
+
+  patternCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      if (patternHint) patternHint.hidden = true;
+    });
+  });
 
   if (step2Back) {
     step2Back.addEventListener("click", () => showStep(1));
@@ -363,9 +427,8 @@ function showStep(stepNumber) {
         .map(checkbox => Number(checkbox.value))
         .filter(number => patternResponses[number]);
 
-      if (selectedPatterns.length === 0) {
-        const firstCheckbox = patternCheckboxes[0];
-        firstCheckbox?.focus();
+            if (selectedPatterns.length === 0) {
+        if (patternHint) patternHint.hidden = false;
         return;
       }
 
@@ -428,6 +491,13 @@ function showStep(stepNumber) {
   const step4Back = document.getElementById("step-4-back");
   const finishButton = document.getElementById("finish-checkin");
   const finalResponse = document.getElementById("final-response");
+  const choiceHint = document.getElementById("choice-hint");
+
+  document.querySelectorAll('input[name="response-choice"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      if (choiceHint) choiceHint.hidden = true;
+    });
+  });
 
   if (step4Back) {
     step4Back.addEventListener("click", () => showStep(3));
@@ -439,8 +509,8 @@ function showStep(stepNumber) {
         'input[name="response-choice"]:checked'
       );
 
-      if (!selectedChoice) {
-        document.querySelector('input[name="response-choice"]')?.focus();
+            if (!selectedChoice) {
+        if (choiceHint) choiceHint.hidden = false;
         return;
       }
 
@@ -526,9 +596,19 @@ finalResponse.hidden = false;
 // ----------------------------------------
 
 function restartCheckin() {
-  // Reset selected data
+    // Reset selected data
   selectedThought = "";
   selectedPatterns = [];
+  selectedPatternHints = [];
+  precheckedFor = "";
+
+  if (selectedThoughtBox) {
+    selectedThoughtBox.textContent = "Your selected thought will appear here.";
+  }
+
+  [thoughtHint, patternSuggestion, patternHint, choiceHint].forEach((hint) => {
+    if (hint) hint.hidden = true;
+  });
 
   // Reset thought buttons
   thoughtButtons.forEach(button => {
@@ -564,7 +644,7 @@ function restartCheckin() {
 
   // Reset finish button
   if (finishButton) {
-    finishButton.textContent = "Finished";
+    finishButton.textContent = "Finish";
     finishButton.disabled = false;
   }
 
@@ -624,6 +704,6 @@ function restartCheckin() {
   // INITIAL STATE
   // ----------------------------------------
 
-  showStep(1);
+  showStep(1, false);
 
 });
