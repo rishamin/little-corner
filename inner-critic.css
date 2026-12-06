@@ -1325,8 +1325,8 @@ body.little-mode .dialogue-number {
 
 .flower-center-button {
   position: absolute;
- top: calc(50% - 6px);
-left: calc(50% - 5px);
+   top: 46.8%;
+  left: 47.4%;
   width: 24%;
   aspect-ratio: 1;
   display: flex;
@@ -1386,30 +1386,30 @@ left: calc(50% - 5px);
 
 .petal-top {
   top: 13%;
-  left: calc(50% - 2px);
+  left: 49%;
   transform: translateX(-50%);
 }
 
 .petal-upper-right {
-  top: calc(32% + 4px);
-  left: calc(77% - 0px);
+  top: 34.1%;
+  left: 77%;
   transform: translate(-50%, -50%);
 }
 
 .petal-lower-right {
-  top: calc(70% - 2px);
+  top: 69%;
   left: 76%;
   transform: translate(-50%, -50%);
 }
 
 .petal-lower-left {
-  top: calc(70% + 3px);
+  top: 71.6%;
   left: 28%;
   transform: translate(-50%, -50%);
 }
 
 .petal-upper-left {
-  top: calc(32% + 8px);
+  top: 36.2%;
   left: 23%;
   transform: translate(-50%, -50%);
 }
@@ -1417,23 +1417,22 @@ left: calc(50% - 5px);
 /* Four-petal positions */
 
 .petal-right {
-  top: calc(50% - 12px);
+  top: 43.7%;
   left: 82%;
   transform: translate(-50%, -50%);
 }
 
 .petal-bottom {
-  top: calc(83% - 2px);
-  left: calc(50% - 4px);
+  top: 82%;
+  left: 47.9%;
   transform: translate(-50%, -50%);
 }
 
 .petal-left {
   top: 51%;
-  left: calc(18% + 2px);
+  left: 19%;
   transform: translate(-50%, -50%);
 }
-
 /* Keep hover scale without losing positioning */
 
 .petal-top:hover {
@@ -1576,9 +1575,9 @@ left: calc(50% - 5px);
 
 @media (max-width: 600px) {
   .flower-petal {
-    width: 24px;
-    height: 24px;
-    font-size: 11px;
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
   }
   .flower-center-button { font-size: 14px; }
   .flower-card p { font-size: 12px; }
@@ -1642,4 +1641,8 @@ body.little-mode .support-note p {
 
 body.little-mode .support-note p {
   font-size: 15px;
+}
+
+#pattern-suggestion {
+  margin: 0 0 20px;
 }
