@@ -401,17 +401,18 @@ function showStep(stepNumber, moveView = true) {
 
   if (customThoughtInput) {
     customThoughtInput.addEventListener("input", () => {
-      if (customThoughtInput.value.trim()) {
-        thoughtButtons.forEach(button => {
-          button.classList.remove("selected");
-          button.setAttribute("aria-pressed", "false");
-        });
+  selectedThought = customThoughtInput.value.trim();
 
-        selectedThought = customThoughtInput.value.trim();
-        selectedPatternHints = [];
-        hideThoughtHint();
-      }
+  if (selectedThought) {
+    thoughtButtons.forEach(button => {
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed", "false");
     });
+
+    selectedPatternHints = [];
+    hideThoughtHint();
+  }
+});
   }
 
     if (step1Next) {
