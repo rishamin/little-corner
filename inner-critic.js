@@ -854,3 +854,288 @@ function restartCheckin() {
   showStep(1, false);
 
 });
+
+  // ----------------------------------------
+  // SOFTEN THE SENTENCE
+  // ----------------------------------------
+
+  // Shared helper: choose the text for the current mode
+  function modeText(normal, little) {
+    return document.body.classList.contains("little-mode") ? little : normal;
+  }
+
+  // Dictionary of "loud" words: absolutes, musts, labels and put-downs.
+  // pattern = words to find (a regular expression), options = softer choices.
+  // To add a word, copy any line and change it.
+  const softenWords = [
+
+    // --- Absolutes about time ---
+    { pattern: "always|constantly|continually|permanently", options: ["sometimes", "often", "lately", "this time"] },
+    { pattern: "all the time", options: ["sometimes", "a lot lately", "more than I'd like"] },
+    { pattern: "every single time|every time|each time", options: ["sometimes", "this time", "a few times"] },
+    { pattern: "again and again|over and over", options: ["a few times", "sometimes", "more than once"] },
+    { pattern: "forever|for ever|for good", options: ["for a while", "for now", "right now"] },
+    { pattern: "never|not ever", options: ["rarely", "hardly ever", "don't always"] },
+    { pattern: "no matter what i do|no matter what|whatever i do", options: ["sometimes", "often", "this time"] },
+
+    // --- Absolutes about amount or people ---
+    { pattern: "nothing", options: ["not everything", "very little", "not much"] },
+    { pattern: "everything", options: ["a lot", "many things", "some things", "this one thing"] },
+    { pattern: "everyone else|everybody else", options: ["other people", "some other people", "many other people"] },
+    { pattern: "everyone|everybody|all of them|all of us", options: ["some people", "many people", "a few people"] },
+    { pattern: "no one|nobody|no-one|none of them", options: ["not everyone", "not many people", "some people don't"] },
+    { pattern: "none|not a single one|not one", options: ["not all", "few", "some"] },
+    { pattern: "completely|totally|entirely|absolutely|utterly|wholly|a hundred percent|one hundred percent", options: ["partly", "in some ways", "a bit", "somewhat"] },
+    { pattern: "impossible", options: ["really hard", "hard right now", "not clear yet"] },
+    { pattern: "bad at everything|good at nothing|terrible at everything|fail at everything", options: ["finding some things hard", "still learning a lot", "learning many things"] },
+
+    // --- Can't, must, should ---
+    { pattern: "can'?t do anything(?: right)?|cannot do anything(?: right)?", options: ["find some things hard", "am still learning", "can do some things and am learning others"] },
+    { pattern: "can'?t ever|cannot ever|can never", options: ["don't always", "find it hard to", "am still learning to"] },
+    { pattern: "can'?t|cannot|can not|am unable to|unable to", options: ["can't yet", "find it hard to", "am still learning to"] },
+    { pattern: "should have|should've|ought to have", options: ["could have", "wish I had", "might have"] },
+    { pattern: "shouldn'?t have|should not have|shouldn'?t've", options: ["wish I hadn't", "regret having"] },
+    { pattern: "shouldn'?t|should not|mustn'?t|must not", options: ["don't have to", "might not want to", "would rather not"] },
+    { pattern: "should|ought to", options: ["could", "would like to", "might"] },
+    { pattern: "must|have to|has to|need to|needs to|got to|gotta|supposed to", options: ["want to", "would like to", "can choose to", "get to"] },
+
+    // --- Blame, worth, hopelessness ---
+    { pattern: "all my fault|entirely my fault|totally my fault|completely my fault|my fault", options: ["partly my fault", "one part of what happened", "something I can learn from"] },
+    { pattern: "hate myself|hate who i am|hate being me", options: ["am being really hard on myself", "feel awful about myself right now", "am hurting right now"] },
+    { pattern: "(?:there'?s |there is )?something (?:is )?wrong with me", options: ["I'm having a hard time right now", "I have big feelings right now", "I need some care right now"] },
+    { pattern: "(?:there'?s |there is )?no point", options: ["it's hard to see the point right now", "I can't see the point yet", "I'm not sure what the point is right now"] },
+    { pattern: "pointless|meaningless", options: ["hard to see the point of right now", "unclear to me right now", "not clear yet"] },
+    { pattern: "don'?t deserve|do not deserve", options: ["deserve to have", "am allowed to have", "can ask for"] },
+    { pattern: "ruin(?:ed|s|ing)? everything|mess(?:ed|es|ing)? everything up|mess(?:ed|es|ing)? up everything|screw(?:ed|s|ing)? everything up|screw(?:ed|s|ing)? up everything", options: ["make mistakes", "get some things wrong", "have a hard time sometimes"] },
+    { pattern: "not good enough|not smart enough|not pretty enough|not strong enough|not enough|never enough|unworthy|not worthy|undeserving", options: ["still learning", "doing my best", "enough as I am", "worthy of care"] },
+    { pattern: "too sensitive|too emotional|too needy|too dramatic|too much|too slow|too weak", options: ["someone who feels things deeply", "going at my own pace", "doing my best", "enough as I am"] },
+
+    // --- Labels and put-downs ---
+    { pattern: "(?:such |really |just )?an? (?:total |complete |absolute |huge )?(?:idiot|moron|fool|loser|failure|fraud|disappointment|burden|joke|screw-?up|embarrassment|nobody|waste of space|waste of air)", options: ["someone who made a mistake", "someone who's still learning", "a person having a hard time"] },
+    { pattern: "stupid|dumb|idiotic|useless|worthless|pathetic|hopeless|helpless|incompetent|inadequate|defective|broken|weak|lazy|selfish|annoying|unlovable|unlikeable|unlikable|boring|ugly|disgusting|gross|repulsive", options: ["struggling right now", "still learning", "tired and overwhelmed", "doing my best"] },
+    { pattern: "terrible|awful|horrible|dreadful|ridiculous|embarrassing|humiliating", options: ["really hard", "not what I wanted", "a hard one", "not my best"] },
+    { pattern: "the worst|worst", options: ["not my best", "having a hard time", "struggling"] },
+    { pattern: "disaster|catastrophe|nightmare|tragedy|train wreck", options: ["setback", "hard moment", "difficult day"] },
+    { pattern: "failure|failures", options: ["setback", "hard moment", "lesson"] },
+    { pattern: "failed", options: ["had a setback", "didn't get the result I wanted", "found it hard"] }
+  ];
+
+  const softenExamples = [
+    "I always ruin everything.",
+    "Nobody ever listens to me, and I'm completely useless.",
+    "I should have known better. I'm such an idiot.",
+    "Everything is a disaster, and it's all my fault.",
+    "I can't do anything right, and everyone else has it figured out."
+  ];
+
+  const softenInput = document.getElementById("soften-input");
+  const softenGo = document.getElementById("soften-go");
+  const softenExample = document.getElementById("soften-example");
+  const softenOutput = document.getElementById("soften-output");
+  const softenStatus = document.getElementById("soften-status");
+  const softenSentence = document.getElementById("soften-sentence-text");
+  const softenChoices = document.getElementById("soften-choices");
+
+  let softenParts = [];
+  let softenExampleIndex = 0;
+
+  // "Always" -> "Sometimes" (keeps a capital letter at the start)
+  function softenApplyCase(original, replacement) {
+    const first = original.charAt(0);
+
+    if (first && first === first.toUpperCase() && first !== first.toLowerCase()) {
+      return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+    }
+
+    return replacement;
+  }
+
+  // Cuts the sentence into plain pieces and loud words
+  function parseSoftenText(text) {
+    const clean = text.replace(/[’‘]/g, "'");
+    const found = [];
+
+    softenWords.forEach((entry, entryIndex) => {
+      const regex = new RegExp("\\b(?:" + entry.pattern + ")\\b", "gi");
+      let match;
+
+      while ((match = regex.exec(clean)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+
+        found.push({
+          start: match.index,
+          end: match.index + match[0].length,
+          entryIndex: entryIndex
+        });
+      }
+    });
+
+    // earlier first; if they start together, the longer one wins
+    found.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+
+    const parts = [];
+    let cursor = 0;
+
+    found.forEach((hit) => {
+      if (hit.start < cursor) return; // overlaps one we already took
+
+      if (hit.start > cursor) {
+        parts.push({ text: clean.slice(cursor, hit.start) });
+      }
+
+      parts.push({
+        text: clean.slice(hit.start, hit.end),
+        entryIndex: hit.entryIndex,
+        choice: null
+      });
+
+      cursor = hit.end;
+    });
+
+    if (cursor < clean.length) {
+      parts.push({ text: clean.slice(cursor) });
+    }
+
+    return parts;
+  }
+
+  function renderSoftener(focusIndex) {
+    softenSentence.replaceChildren();
+
+    let loudCount = 0;
+    let softCount = 0;
+
+    softenParts.forEach((part, index) => {
+      if (part.entryIndex === undefined) {
+        softenSentence.append(document.createTextNode(part.text));
+        return;
+      }
+
+      loudCount++;
+      if (part.choice) softCount++;
+
+      const word = document.createElement("button");
+      word.type = "button";
+      word.className = part.choice ? "soft-word swapped" : "soft-word loud";
+      word.textContent = part.choice || part.text;
+      word.dataset.index = String(index);
+      word.setAttribute(
+        "aria-label",
+        part.choice
+          ? `Softened to: ${part.choice}. Tap to change.`
+          : `Loud word: ${part.text}. Tap for softer choices.`
+      );
+
+      word.addEventListener("click", () => openSoftenChoices(index));
+      softenSentence.appendChild(word);
+    });
+
+    const plural = loudCount === 1 ? "word" : "words";
+
+    if (loudCount === 0) {
+      softenStatus.textContent = modeText(
+        "I didn't spot any extra-loud words. If it still sounds harsh, try adding “right now” or “this time”.",
+        "I didn't find any loud words. You can still add “right now” or “this time”."
+      );
+    } else if (softCount === 0) {
+      softenStatus.textContent = modeText(
+        `I found ${loudCount} loud ${plural}. Tap one to see gentler choices. (You may need a tiny tweak so the sentence reads smoothly.)`,
+        `I found ${loudCount} loud ${plural}. Tap one to pick a softer word.`
+      );
+    } else if (softCount < loudCount) {
+      softenStatus.textContent = modeText(
+        `You softened ${softCount} of ${loudCount}. Tap any highlighted word to change it.`,
+        `You softened ${softCount} of ${loudCount}. Tap a word to change it.`
+      );
+    } else {
+      softenStatus.textContent = modeText(
+        "Read it slowly, maybe out loud. Does it sound a little different?",
+        "Read it slowly. Does it sound a little kinder?"
+      );
+    }
+
+    if (focusIndex !== undefined) {
+      const target = softenSentence.querySelector(`[data-index="${focusIndex}"]`);
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function openSoftenChoices(index) {
+    const part = softenParts[index];
+    const entry = softenWords[part.entryIndex];
+
+    softenChoices.replaceChildren();
+
+    const title = document.createElement("p");
+    title.textContent = modeText(
+      `Instead of “${part.text}”, you could say:`,
+      `Instead of “${part.text}”, try:`
+    );
+    softenChoices.appendChild(title);
+
+    const row = document.createElement("div");
+    row.className = "choice-row";
+
+    entry.options.forEach((option) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "choice-chip";
+      chip.textContent = softenApplyCase(part.text, option);
+
+      chip.addEventListener("click", () => {
+        part.choice = softenApplyCase(part.text, option);
+        softenChoices.hidden = true;
+        renderSoftener(index);
+      });
+
+      row.appendChild(chip);
+    });
+
+    const keep = document.createElement("button");
+    keep.type = "button";
+    keep.className = "choice-chip keep";
+    keep.textContent = part.choice ? "Put my word back" : "Keep my word";
+
+    keep.addEventListener("click", () => {
+      part.choice = null;
+      softenChoices.hidden = true;
+      renderSoftener(index);
+    });
+
+    row.appendChild(keep);
+    softenChoices.appendChild(row);
+    softenChoices.hidden = false;
+  }
+
+  function runSoftener() {
+    const text = softenInput.value.trim();
+
+    softenChoices.hidden = true;
+    softenOutput.hidden = false;
+
+    if (!text) {
+      softenParts = [];
+      softenSentence.replaceChildren();
+      softenStatus.textContent = modeText(
+        "Write a thought first, and I'll look for the loud words.",
+        "Write a thought first."
+      );
+      return;
+    }
+
+    softenParts = parseSoftenText(text);
+    renderSoftener();
+  }
+
+  if (softenInput && softenGo && softenExample && softenOutput && softenStatus && softenSentence && softenChoices) {
+    softenGo.addEventListener("click", runSoftener);
+
+    softenExample.addEventListener("click", () => {
+      softenInput.value = softenExamples[softenExampleIndex];
+      softenExampleIndex = (softenExampleIndex + 1) % softenExamples.length;
+      runSoftener();
+    });
+  }
