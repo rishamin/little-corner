@@ -1885,8 +1885,116 @@ body.little-mode .soften-status {
   .soften-card {
     padding: 20px 16px;
   }
-
   .soften-sentence {
     font-size: 17px;
+  }
+}
+
+/* ========================================
+   SPOT THE PATTERN
+======================================== */
+
+.spot-card {
+  max-width: 600px;
+  margin: 35px auto 0;
+  padding: 26px;
+  text-align: center;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  border-radius: 22px;
+  box-shadow: var(--ic-shadow);
+}
+
+.spot-card h3 {
+  margin: 0 0 8px;
+  color: var(--ic-blue-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.spot-intro {
+  margin: 0 0 16px;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.spot-phrase {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  color: var(--ic-blue-dark);
+  background: var(--ic-blue-soft);
+  border-radius: 14px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.spot-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spot-option {
+  padding: 11px 12px;
+  color: var(--ic-blue-dark);
+  background: var(--ic-surface-blue);
+  border: 1px solid var(--ic-border);
+  border-radius: 13px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.spot-option:hover:not(:disabled) {
+  background: var(--ic-blue-soft);
+}
+
+.spot-option:disabled {
+  cursor: default;
+}
+
+.spot-option.correct {
+  background: var(--ic-blue-soft);
+  border-color: var(--ic-blue);
+}
+
+.spot-option.chosen:not(.correct) {
+  background: var(--ic-pink-soft);
+  border-color: #EBD5E0;
+}
+
+.spot-feedback {
+  margin: 16px 0 0;
+  padding: 13px 16px;
+  color: var(--ic-pink-dark);
+  background: var(--ic-pink-soft);
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.spot-next {
+  margin-top: 14px;
+}
+
+body.little-mode .spot-feedback {
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .spot-card {
+    padding: 20px 16px;
+  }
+
+  .spot-options {
+    grid-template-columns: 1fr;
+  }
+
+  .spot-phrase {
+    font-size: 16px;
   }
 }
