@@ -1734,3 +1734,159 @@ body.little-mode .kitten-message p {
   60%  { transform: scale(0.96, 1.06) rotate(3deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
+
+/* ========================================
+   SOFTEN THE SENTENCE
+======================================== */
+
+.soften-section {
+  margin-bottom: 70px;
+}
+
+.soften-card {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 26px;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  border-radius: 22px;
+  box-shadow: var(--ic-shadow);
+}
+
+#soften-input {
+  display: block;
+  width: 100%;
+  min-height: 85px;
+  padding: 13px 15px;
+  color: var(--ic-text);
+  background: #FBFCFE;
+  border: 1px solid var(--ic-border);
+  border-radius: 13px;
+  outline: none;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#soften-input:focus {
+  border-color: var(--ic-blue);
+}
+
+#soften-input::placeholder {
+  color: #6B7F94;
+}
+
+.soften-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.soften-output {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--ic-surface-blue);
+  border-radius: 16px;
+}
+
+.soften-status {
+  margin: 0 0 12px;
+  color: var(--ic-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.soften-sentence {
+  margin: 0;
+  color: var(--ic-text);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  line-height: 2.1;
+}
+
+.soft-word {
+  display: inline;
+  margin: 0 1px;
+  padding: 1px 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.soft-word.loud {
+  color: var(--ic-pink-dark);
+  background: var(--ic-pink-soft);
+  border-bottom: 2px dotted var(--ic-pink);
+}
+
+.soft-word.swapped {
+  color: var(--ic-blue-dark);
+  background: var(--ic-blue-soft);
+  border-bottom: 2px solid var(--ic-blue);
+}
+
+.soft-word:hover {
+  filter: brightness(0.96);
+}
+
+.soften-choices {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  border-radius: 14px;
+}
+
+.soften-choices p {
+  margin: 0 0 10px;
+  color: var(--ic-muted);
+  font-size: 13px;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-chip {
+  padding: 8px 14px;
+  color: var(--ic-blue-dark);
+  background: var(--ic-surface-blue);
+  border: 1px solid var(--ic-border);
+  border-radius: 18px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.choice-chip:hover {
+  background: var(--ic-blue-soft);
+}
+
+.choice-chip.keep {
+  color: var(--ic-muted);
+  background: transparent;
+}
+
+body.little-mode .soften-sentence {
+  font-size: 21px;
+}
+
+body.little-mode .soften-status {
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .soften-card {
+    padding: 20px 16px;
+  }
+
+  .soften-sentence {
+    font-size: 17px;
+  }
+}
