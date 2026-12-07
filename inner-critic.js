@@ -846,14 +846,6 @@ function restartCheckin() {
       }
     });
   }
-  
-  // ----------------------------------------
-  // INITIAL STATE
-  // ----------------------------------------
-
-  showStep(1, false);
-
-});
 
   // ----------------------------------------
   // SOFTEN THE SENTENCE
@@ -1262,3 +1254,11 @@ function restartCheckin() {
     spotNextEl.addEventListener("click", showNextSpot);
     showNextSpot();
   }
+
+                            // ----------------------------------------
+  // INITIAL STATE
+  // ----------------------------------------
+
+  showStep(1, false);
+
+});
