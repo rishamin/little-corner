@@ -421,7 +421,47 @@
 
     </section>
 
+<!-- SOFTEN THE SENTENCE -->
 
+<section class="soften-section" id="soften-sentence">
+
+  <div class="section-heading">
+    <p class="section-eyebrow">TRY IT</p>
+    <h2>Soften the Sentence</h2>
+
+    <p class="normal-text">
+      Write a harsh thought. We'll highlight the extra-loud words,
+      and you can swap them for gentler ones.
+    </p>
+
+    <p class="little-text">
+      Write a mean thought. We'll find the loud words,
+      and you can pick softer ones.
+    </p>
+  </div>
+
+  <div class="soften-card">
+    <label class="custom-thought-label" for="soften-input">Your thought</label>
+
+    <textarea
+      id="soften-input"
+      rows="3"
+      placeholder="For example: I always ruin everything."
+    ></textarea>
+
+    <div class="soften-actions">
+      <button class="primary-button" id="soften-go" type="button">Find the loud words</button>
+      <button class="secondary-button" id="soften-example" type="button">Try an example</button>
+    </div>
+
+    <div class="soften-output" id="soften-output" hidden>
+      <p class="soften-status" id="soften-status" role="status" aria-live="polite"></p>
+      <p class="soften-sentence" id="soften-sentence-text"></p>
+      <div class="soften-choices" id="soften-choices" hidden></div>
+    </div>
+  </div>
+
+</section>
 
 
 <!-- THOUGHT GARDEN -->
