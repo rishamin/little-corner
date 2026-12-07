@@ -601,6 +601,13 @@ function showStep(stepNumber, moveView = true) {
         littleText.className = "little-text";
         littleText.textContent = response.little;
 finalResponse.append(normalText, littleText);
+if (miniGardenCount < MINI_GARDEN_MAX) {
+  const gardenNote = document.createElement("a");
+  gardenNote.className = "garden-note";
+  gardenNote.href = "#mini-garden";
+  gardenNote.textContent = "A little flower just grew in your garden ♡";
+  finalResponse.appendChild(gardenNote);
+}
 
 // Create Restart button
 const restartButton = document.createElement("button");
@@ -627,7 +634,7 @@ finalResponse.hidden = false;
         steps[3].hidden = true;
         steps[3].setAttribute("aria-hidden", "true");
       }
-
+      growGardenFlower();
       // Mark the check-in as complete
       if (progressFill) {
         progressFill.style.width = "100%";
@@ -1254,6 +1261,88 @@ function restartCheckin() {
     spotNextEl.addEventListener("click", showNextSpot);
     showNextSpot();
   }
+
+    // ----------------------------------------
+  // YOUR LITTLE GARDEN (a flower for every finished pause)
+  // ----------------------------------------
+
+  const MINI_GARDEN_KEY = "littleOnesHaven_innerCriticGarden";
+  const MINI_GARDEN_MAX = 40;
+
+  const miniGardenFlowers = document.getElementById("mini-garden-flowers");
+  const miniGardenEmpty = document.getElementById("mini-garden-empty");
+  const miniGardenReset = document.getElementById("mini-garden-reset");
+
+  let miniGardenCount = 0;
+
+  try {
+    miniGardenCount = Math.min(
+      parseInt(localStorage.getItem(MINI_GARDEN_KEY), 10) || 0,
+      MINI_GARDEN_MAX
+    );
+  } catch (error) {}
+
+  function saveMiniGarden() {
+    try {
+      localStorage.setItem(MINI_GARDEN_KEY, String(miniGardenCount));
+    } catch (error) {}
+  }
+
+  function createMiniFlower(index, isNew) {
+    const flower = document.createElement("img");
+    flower.src = "assets/daisy.png";
+    flower.alt = "";
+    flower.className = isNew ? "mini-flower blooming" : "mini-flower";
+
+    // the same flower always gets the same tilt and size, so the garden looks steady after reload
+    const tilt = ((index * 37) % 31) - 15;
+    const size = 46 + ((index * 53) % 17);
+
+    flower.style.setProperty("--tilt", tilt + "deg");
+    flower.style.width = size + "px";
+
+    return flower;
+  }
+
+  function updateMiniGardenState() {
+    if (miniGardenEmpty) miniGardenEmpty.hidden = miniGardenCount > 0;
+    if (miniGardenReset) miniGardenReset.hidden = miniGardenCount === 0;
+  }
+
+  function renderMiniGarden() {
+    if (!miniGardenFlowers) return;
+
+    miniGardenFlowers.replaceChildren();
+
+    for (let i = 0; i < miniGardenCount; i++) {
+      miniGardenFlowers.appendChild(createMiniFlower(i, false));
+    }
+
+    updateMiniGardenState();
+  }
+
+  // Called when someone finishes a pause
+  function growGardenFlower() {
+    if (!miniGardenFlowers || miniGardenCount >= MINI_GARDEN_MAX) return;
+
+    miniGardenFlowers.appendChild(createMiniFlower(miniGardenCount, true));
+    miniGardenCount++;
+
+    saveMiniGarden();
+    updateMiniGardenState();
+  }
+
+  if (miniGardenReset) {
+    miniGardenReset.addEventListener("click", () => {
+      if (!window.confirm("Start a fresh garden? The flowers will go away.")) return;
+
+      miniGardenCount = 0;
+      saveMiniGarden();
+      renderMiniGarden();
+    });
+  }
+
+  renderMiniGarden();
 
                             // ----------------------------------------
   // INITIAL STATE
