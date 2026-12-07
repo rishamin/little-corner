@@ -1139,3 +1139,126 @@ function restartCheckin() {
       runSoftener();
     });
   }
+
+  // ----------------------------------------
+  // SPOT THE PATTERN (practice, no points)
+  // ----------------------------------------
+
+  // pattern = the best fit; also = patterns that fit too
+  const spotPhrases = [
+    { text: "If it's not perfect, it's not worth showing anyone.", pattern: 1, also: [13] },
+    { text: "I always mess everything up.", pattern: 2, also: [9, 3] },
+    { text: "There is something fundamentally wrong with me.", pattern: 3, also: [9] },
+    { text: "What if I said the wrong thing? I keep replaying it again and again.", pattern: 4, also: [6, 10] },
+    { text: "Everyone else has their life figured out except me.", pattern: 5, also: [2, 3] },
+    { text: "I feel so guilty, so I must have done something terrible.", pattern: 6, also: [3] },
+    { text: "I should have done better. I should be further by now.", pattern: 7, also: [1, 5] },
+    { text: "I can't rest until absolutely everything is done.", pattern: 8, also: [7, 12] },
+    { text: "I'm so stupid. I can't do anything right.", pattern: 9, also: [3, 2] },
+    { text: "If I make one mistake, everything will fall apart.", pattern: 10, also: [2, 1] },
+    { text: "Nothing good happened today. It was all bad.", pattern: 11, also: [2] },
+    { text: "I have to hurry, or something bad will happen.", pattern: 12, also: [10] },
+    { text: "I can't even start. I'll probably get it wrong.", pattern: 13, also: [1, 10] },
+    { text: "They are going to criticize me. I can feel it.", pattern: 14, also: [10] }
+  ];
+
+  const spotPhraseEl = document.getElementById("spot-phrase");
+  const spotOptionsEl = document.getElementById("spot-options");
+  const spotFeedbackEl = document.getElementById("spot-feedback");
+  const spotNextEl = document.getElementById("spot-next");
+
+  let spotOrder = [];
+  let spotIndex = -1;
+  let currentSpot = null;
+
+  function spotShuffle(list) {
+    const copy = [...list];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+  }
+
+  function showNextSpot() {
+    spotIndex++;
+
+    if (spotIndex >= spotOrder.length) {
+      spotOrder = spotShuffle(spotPhrases);
+      spotIndex = 0;
+    }
+
+    currentSpot = spotOrder[spotIndex];
+
+    spotPhraseEl.textContent = `“${currentSpot.text}”`;
+    spotFeedbackEl.hidden = true;
+    spotNextEl.hidden = true;
+    spotOptionsEl.replaceChildren();
+
+    // 4 choices: the best fit, one that also fits, and two others
+    const ids = [currentSpot.pattern];
+    ids.push(currentSpot.also[Math.floor(Math.random() * currentSpot.also.length)]);
+
+    const others = spotShuffle(
+      Object.keys(patternResponses)
+        .map(Number)
+        .filter((n) => n !== currentSpot.pattern && !currentSpot.also.includes(n))
+    );
+
+    while (ids.length < 4 && others.length) {
+      ids.push(others.shift());
+    }
+
+    spotShuffle(ids).forEach((id) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "spot-option";
+      button.dataset.pattern = String(id);
+      button.textContent = patternResponses[id].title;
+      button.addEventListener("click", () => answerSpot(id));
+      spotOptionsEl.appendChild(button);
+    });
+  }
+
+  function answerSpot(chosenId) {
+    const phrase = currentSpot;
+    const answer = patternResponses[phrase.pattern];
+
+    spotOptionsEl.querySelectorAll("button").forEach((button) => {
+      const id = Number(button.dataset.pattern);
+      button.disabled = true;
+
+      if (id === phrase.pattern) button.classList.add("correct");
+      if (id === chosenId) button.classList.add("chosen");
+    });
+
+    let message;
+
+    if (chosenId === phrase.pattern) {
+      message = modeText(
+        `Good eye! This one sounds most like “${answer.title}”. ${answer.description}`,
+        `Good eye! It sounds like “${answer.title}”. ${answer.littleDescription}`
+      );
+    } else if (phrase.also.includes(chosenId)) {
+      message = modeText(
+        `That fits too! Many thoughts have more than one pattern. This one sounds most like “${answer.title}”: ${answer.description}`,
+        `That fits too! Thoughts can have more than one pattern. This one sounds most like “${answer.title}”: ${answer.littleDescription}`
+      );
+    } else {
+      message = modeText(
+        `Interesting guess. This one sounds most like “${answer.title}”: ${answer.description} Trust whichever one feels familiar to you.`,
+        `Nice try! This one sounds like “${answer.title}”: ${answer.littleDescription} Trust what feels familiar to you.`
+      );
+    }
+
+    spotFeedbackEl.textContent = message;
+    spotFeedbackEl.hidden = false;
+    spotNextEl.hidden = false;
+  }
+
+  if (spotPhraseEl && spotOptionsEl && spotFeedbackEl && spotNextEl) {
+    spotNextEl.addEventListener("click", showNextSpot);
+    showNextSpot();
+  }
