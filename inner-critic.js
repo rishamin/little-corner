@@ -799,7 +799,54 @@ function restartCheckin() {
       }
     });
   }
+  // ----------------------------------------
+  // KITTEN POKE (wiggle + little heart, no speech bubble)
+  // ----------------------------------------
 
+  const kittenPoke = document.getElementById("kitten-poke");
+
+  function floatHeart(x, y) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const heart = document.createElement("span");
+    heart.textContent = "♡";
+    heart.setAttribute("aria-hidden", "true");
+    heart.style.cssText =
+      "position:fixed;pointer-events:none;z-index:200;color:#D69AB7;" +
+      "left:" + x + "px;top:" + y + "px;" +
+      "font-size:" + (16 + Math.random() * 8) + "px;" +
+      "transform:translate(-50%, 0);opacity:1;" +
+      "transition:transform 1s ease-out, opacity 1s ease-out;";
+    document.body.appendChild(heart);
+
+    heart.getBoundingClientRect(); // даём браузеру «запомнить» старт
+
+    const drift = Math.random() * 50 - 25;
+    heart.style.transform = "translate(calc(-50% + " + drift + "px), -70px)";
+    heart.style.opacity = "0";
+
+    setTimeout(() => heart.remove(), 1000);
+  }
+
+  if (kittenPoke) {
+    kittenPoke.addEventListener("click", () => {
+      // перезапускаем покачивание, даже если тыкают быстро
+      kittenPoke.classList.remove("poked");
+      void kittenPoke.offsetWidth;
+      kittenPoke.classList.add("poked");
+
+      // сердечко: если оно не нужно, удали эти две строки
+      const box = kittenPoke.getBoundingClientRect();
+      floatHeart(box.left + box.width / 2 + (Math.random() * 40 - 20), box.top + 8);
+    });
+
+    kittenPoke.addEventListener("animationend", (event) => {
+      if (event.animationName === "kitten-poke") {
+        kittenPoke.classList.remove("poked");
+      }
+    });
+  }
+  
   // ----------------------------------------
   // INITIAL STATE
   // ----------------------------------------
