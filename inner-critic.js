@@ -854,6 +854,7 @@ function restartCheckin() {
     });
   }
 
+  
   // ----------------------------------------
   // SOFTEN THE SENTENCE
   // ----------------------------------------
@@ -863,43 +864,135 @@ function restartCheckin() {
     return document.body.classList.contains("little-mode") ? little : normal;
   }
 
-  // Dictionary of "loud" words: absolutes, musts, labels and put-downs.
-  // pattern = words to find (a regular expression), options = softer choices.
-  // To add a word, copy any line and change it.
+  // Dictionary of rigid, absolute and self-critical expressions.
+  // More specific expressions are placed before general ones.
+  // Matching is case-insensitive and protected against partial words.
+
   const softenWords = [
 
-    // --- Absolutes about time ---
-    { pattern: "always|constantly|continually|permanently", options: ["sometimes", "often", "lately", "this time"] },
-    { pattern: "all the time", options: ["sometimes", "a lot lately", "more than I'd like"] },
+    // ========================================
+    // ABSOLUTES ABOUT TIME
+    // ========================================
+
+    { pattern: "no matter what i do|no matter what|whatever i do", options: ["sometimes", "often", "this time"] },
     { pattern: "every single time|every time|each time", options: ["sometimes", "this time", "a few times"] },
     { pattern: "again and again|over and over", options: ["a few times", "sometimes", "more than once"] },
-    { pattern: "forever|for ever|for good", options: ["for a while", "for now", "right now"] },
-    { pattern: "never|not ever", options: ["rarely", "hardly ever", "don't always"] },
-    { pattern: "no matter what i do|no matter what|whatever i do", options: ["sometimes", "often", "this time"] },
+    { pattern: "all the time", options: ["sometimes", "a lot lately", "more than I'd like"] },
+    { pattern: "for ever|forever|for good", options: ["for a while", "for now", "right now"] },
+    { pattern: "constantly|continually|permanently|always", options: ["sometimes", "often", "lately", "this time"] },
+    { pattern: "not ever|never", options: ["rarely", "hardly ever", "don't always"] },
 
-    // --- Absolutes about amount or people ---
+    // ========================================
+    // ABSOLUTES ABOUT AMOUNT AND PEOPLE
+    // ========================================
+
+    { pattern: "not a single one|not one|none of them", options: ["not all", "few", "some"] },
+    { pattern: "everyone else|everybody else", options: ["other people", "some other people", "many other people"] },
+    { pattern: "all of them|all of us|everybody|everyone", options: ["some people", "many people", "a few people"] },
+    { pattern: "no one|nobody|no-one", options: ["not everyone", "not many people", "some people don't"] },
+    { pattern: "a hundred percent|one hundred percent", options: ["partly", "in some ways", "somewhat"] },
+    { pattern: "completely|totally|entirely|absolutely|utterly|wholly", options: ["partly", "in some ways", "a bit", "somewhat"] },
     { pattern: "nothing", options: ["not everything", "very little", "not much"] },
     { pattern: "everything", options: ["a lot", "many things", "some things", "this one thing"] },
-    { pattern: "everyone else|everybody else", options: ["other people", "some other people", "many other people"] },
-    { pattern: "everyone|everybody|all of them|all of us", options: ["some people", "many people", "a few people"] },
-    { pattern: "no one|nobody|no-one|none of them", options: ["not everyone", "not many people", "some people don't"] },
-    { pattern: "none|not a single one|not one", options: ["not all", "few", "some"] },
-    { pattern: "completely|totally|entirely|absolutely|utterly|wholly|a hundred percent|one hundred percent", options: ["partly", "in some ways", "a bit", "somewhat"] },
+    { pattern: "none", options: ["not all", "few", "some"] },
     { pattern: "impossible", options: ["really hard", "hard right now", "not clear yet"] },
+
+    // ========================================
+    // CATASTROPHIZING AND FORTUNE-TELLING
+    // ========================================
+
+    { pattern: "everything will go wrong|it will all go wrong", options: ["some things might be difficult", "I don't know what will happen yet", "I can take things one step at a time"] },
+    { pattern: "it'?s going to be a disaster|this will be a disaster", options: ["this might be difficult", "I don't know how it will turn out yet", "I can prepare for possible difficulties"] },
+    { pattern: "there'?s no way this will work|there is no way this will work", options: ["I'm not sure this will work", "there are some uncertainties", "I can try and see what happens"] },
+    { pattern: "i'?ll never be able to|i will never be able to", options: ["I can't do it yet", "I haven't found a way that works for me", "I might learn with time and support"] },
+    { pattern: "something bad is going to happen", options: ["I'm worried something bad might happen", "I feel unsafe right now", "I don't know what will happen"] },
+    { pattern: "bound to fail|doomed to fail", options: ["I'm afraid this might not work", "there is a risk of setbacks", "the outcome is still uncertain"] },
+    { pattern: "disaster|catastrophe|nightmare|tragedy|train wreck", options: ["setback", "hard moment", "difficult day"] },
+    { pattern: "the worst|worst", options: ["not my best", "having a hard time", "struggling"] },
+
+    // ========================================
+    // MIND-READING AND ASSUMPTIONS
+    // ========================================
+
+    { pattern: "everyone thinks i'?m|everybody thinks i'?m", options: ["I'm worried people might think I'm", "I don't know what everyone thinks", "some people may have different opinions"] },
+    { pattern: "they all think i'?m", options: ["I'm worried they might think I'm", "I don't know what they all think", "some people may see things differently"] },
+    { pattern: "they hate me|everyone hates me|nobody likes me", options: ["I'm afraid they don't like me", "I'm feeling rejected right now", "I don't know exactly how they feel"] },
+    { pattern: "they must think|he must think|she must think", options: ["I'm guessing they might think", "I'm worried they could think", "I don't know what they're thinking"] },
+    { pattern: "i know what they think|i know what everyone thinks", options: ["I'm making a guess about what they think", "I have an impression, but I can't know for sure", "I can ask instead of assuming"] },
+    { pattern: "everyone is judging me|they'?re judging me", options: ["I'm worried about being judged", "I feel exposed right now", "I don't know what others are thinking"] },
+
+    // ========================================
+    // CAN'T, MUST AND SHOULD
+    // ========================================
+
+    { pattern: "can'?t do anything(?: right)?|cannot do anything(?: right)?", options: ["find some things hard", "am still learning", "can do some things and am learning others"] },
+    { pattern: "shouldn'?t have|should not have|shouldn'?t've|ought not to have", options: ["wish I hadn't", "regret having", "might have chosen differently"] },
+    { pattern: "should have|should've|ought to have", options: ["could have", "wish I had", "might have"] },
+    { pattern: "can'?t ever|cannot ever|can never", options: ["don't always", "find it hard to", "am still learning to"] },
+    { pattern: "shouldn'?t|should not|mustn'?t|must not", options: ["don't have to", "might not want to", "would rather not"] },
+    { pattern: "can'?t|cannot|can not|am unable to|unable to", options: ["can't yet", "find it hard to", "am still learning to"] },
+    { pattern: "must|have to|has to|need to|needs to|got to|gotta|supposed to", options: ["want to", "would like to", "can choose to", "get to"] },
+    { pattern: "should|ought to", options: ["could", "would like to", "might"] },
+
+    // ========================================
+    // PERFECTIONISM AND PERFORMANCE PRESSURE
+    // ========================================
+
+    { pattern: "i have to get it right the first time", options: ["I can try more than once", "I can adjust as I learn", "first attempts don't have to be perfect"] },
+    { pattern: "if i can'?t do it perfectly|if i cannot do it perfectly", options: ["I can try even if it's imperfect", "I can learn as I go", "doing something imperfectly is still doing something"] },
+    { pattern: "good enough isn'?t enough|good enough is not enough", options: ["good enough can be enough", "I can choose a realistic standard", "I don't have to exceed every expectation"] },
+    { pattern: "it has to be perfect|it must be perfect|needs to be perfect", options: ["it can be good enough", "it can be a work in progress", "it doesn't have to be perfect"] },
+    { pattern: "i can'?t make mistakes|i must not make mistakes", options: ["mistakes are part of learning", "I can make mistakes and repair them", "I don't have to get everything right"] },
+    { pattern: "i should be better at this by now", options: ["I'm learning at my own pace", "skills develop over time", "I have my own circumstances and starting point"] },
     { pattern: "bad at everything|good at nothing|terrible at everything|fail at everything", options: ["finding some things hard", "still learning a lot", "learning many things"] },
 
-    // --- Can't, must, should ---
-    { pattern: "can'?t do anything(?: right)?|cannot do anything(?: right)?", options: ["find some things hard", "am still learning", "can do some things and am learning others"] },
-    { pattern: "can'?t ever|cannot ever|can never", options: ["don't always", "find it hard to", "am still learning to"] },
-    { pattern: "can'?t|cannot|can not|am unable to|unable to", options: ["can't yet", "find it hard to", "am still learning to"] },
-    { pattern: "should have|should've|ought to have", options: ["could have", "wish I had", "might have"] },
-    { pattern: "shouldn'?t have|should not have|shouldn'?t've", options: ["wish I hadn't", "regret having"] },
-    { pattern: "shouldn'?t|should not|mustn'?t|must not", options: ["don't have to", "might not want to", "would rather not"] },
-    { pattern: "should|ought to", options: ["could", "would like to", "might"] },
-    { pattern: "must|have to|has to|need to|needs to|got to|gotta|supposed to", options: ["want to", "would like to", "can choose to", "get to"] },
+    // ========================================
+    // DISCOUNTING THE POSITIVE
+    // ========================================
 
-    // --- Blame, worth, hopelessness ---
-    { pattern: "all my fault|entirely my fault|totally my fault|completely my fault|my fault", options: ["partly my fault", "one part of what happened", "something I can learn from"] },
+    { pattern: "it doesn'?t count|that doesn'?t count", options: ["it may still matter", "it counts even if it wasn't perfect", "I can acknowledge what I did"] },
+    { pattern: "it was just luck|i was just lucky", options: ["luck may have played a part", "I also contributed to this", "I can recognize my own effort"] },
+    { pattern: "anyone could have done it", options: ["other people might have done it differently", "I still did something worthwhile", "it doesn't make my effort meaningless"] },
+    { pattern: "it wasn'?t a big deal|it is not a big deal|it'?s not a big deal", options: ["it mattered to me", "it was meaningful in its own way", "I don't have to minimize it"] },
+    { pattern: "i did nothing special|nothing i do matters", options: ["my efforts can matter in small ways", "not everything needs to be extraordinary", "ordinary things still count"] },
+    { pattern: "i could have done better", options: ["I can learn from this", "there is room to improve", "I did what I could with what I had"] },
+
+    // ========================================
+    // EMOTIONAL REASONING
+    // ========================================
+
+    { pattern: "i feel like a failure", options: ["I feel disappointed in myself", "I'm having a difficult moment", "feeling like a failure doesn't make me one"] },
+    { pattern: "i feel stupid|i feel worthless|i feel useless", options: ["I'm feeling insecure right now", "I'm being hard on myself", "this feeling doesn't define my worth"] },
+    { pattern: "if i feel this way, it must be true", options: ["feelings are real, but they aren't always facts", "I can feel something without treating it as proof", "there may be other explanations"] },
+    { pattern: "i feel guilty, so i must have done something wrong", options: ["guilt doesn't always mean wrongdoing", "I can examine what happened separately from how I feel", "I can take responsibility without blaming myself for everything"] },
+    { pattern: "i feel unsafe|i feel threatened", options: ["I feel unsafe right now", "something is reminding me of danger", "I can check what is happening in the present"] },
+
+    // ========================================
+    // INVALIDATING NEEDS AND BOUNDARIES
+    // ========================================
+
+    { pattern: "my needs don'?t matter|my needs do not matter", options: ["my needs matter too", "my needs deserve attention", "I am allowed to have needs"] },
+    { pattern: "i don'?t need anything|i do not need anything|i shouldn'?t need anything", options: ["it's okay to need things", "I can ask for support", "having needs is part of being human"] },
+    { pattern: "i'?m being selfish for|i am being selfish for|i'?m selfish if|i am selfish if", options: ["taking care of myself isn't automatically selfish", "my needs can coexist with other people's needs", "I can consider both myself and others"] },
+    { pattern: "i shouldn'?t complain|i should not complain|i have no right to complain", options: ["I can acknowledge when something is difficult", "my feelings deserve to be heard", "I don't have to compare my struggles"] },
+    { pattern: "i don'?t deserve a break|i do not deserve a break|i haven'?t earned a break", options: ["rest is a basic need", "I don't have to earn rest", "I can pause when I need to"] },
+    { pattern: "i have no right to say no|i can'?t say no", options: ["I am allowed to set boundaries", "I can decline respectfully", "other people's disappointment doesn't automatically make my boundary wrong"] },
+
+    // ========================================
+    // COMPARISONS AND PERSONAL TIMELINES
+    // ========================================
+
+    { pattern: "everyone is ahead of me|everyone is doing better than me", options: ["people have different timelines", "I only see part of other people's lives", "my progress doesn't have to match theirs"] },
+    { pattern: "i'?m falling behind|i am falling behind|i'?m so far behind", options: ["I'm moving at my own pace", "my circumstances are different", "I can focus on my next step"] },
+    { pattern: "at my age i should|by now i should", options: ["there is no universal timeline", "people reach milestones at different times", "I can have my own timeline"] },
+    { pattern: "why can'?t i be like them|why can'?t i be normal", options: ["I have different needs and circumstances", "I don't have to follow someone else's path", "I can find what works for me"] },
+
+    // ========================================
+    // BLAME, WORTH AND HOPELESSNESS
+    // ========================================
+
+    { pattern: "all my fault|entirely my fault|totally my fault|completely my fault", options: ["partly my responsibility", "one part of what happened", "something I can learn from"] },
+    { pattern: "my fault", options: ["partly my responsibility", "one part of what happened", "something I can learn from"] },
     { pattern: "hate myself|hate who i am|hate being me", options: ["am being really hard on myself", "feel awful about myself right now", "am hurting right now"] },
     { pattern: "(?:there'?s |there is )?something (?:is )?wrong with me", options: ["I'm having a hard time right now", "I have big feelings right now", "I need some care right now"] },
     { pattern: "(?:there'?s |there is )?no point", options: ["it's hard to see the point right now", "I can't see the point yet", "I'm not sure what the point is right now"] },
@@ -909,12 +1002,13 @@ function restartCheckin() {
     { pattern: "not good enough|not smart enough|not pretty enough|not strong enough|not enough|never enough|unworthy|not worthy|undeserving", options: ["still learning", "doing my best", "enough as I am", "worthy of care"] },
     { pattern: "too sensitive|too emotional|too needy|too dramatic|too much|too slow|too weak", options: ["someone who feels things deeply", "going at my own pace", "doing my best", "enough as I am"] },
 
-    // --- Labels and put-downs ---
+    // ========================================
+    // LABELS AND PUT-DOWNS
+    // ========================================
+
     { pattern: "(?:such |really |just )?an? (?:total |complete |absolute |huge )?(?:idiot|moron|fool|loser|failure|fraud|disappointment|burden|joke|screw-?up|embarrassment|nobody|waste of space|waste of air)", options: ["someone who made a mistake", "someone who's still learning", "a person having a hard time"] },
     { pattern: "stupid|dumb|idiotic|useless|worthless|pathetic|hopeless|helpless|incompetent|inadequate|defective|broken|weak|lazy|selfish|annoying|unlovable|unlikeable|unlikable|boring|ugly|disgusting|gross|repulsive", options: ["struggling right now", "still learning", "tired and overwhelmed", "doing my best"] },
     { pattern: "terrible|awful|horrible|dreadful|ridiculous|embarrassing|humiliating", options: ["really hard", "not what I wanted", "a hard one", "not my best"] },
-    { pattern: "the worst|worst", options: ["not my best", "having a hard time", "struggling"] },
-    { pattern: "disaster|catastrophe|nightmare|tragedy|train wreck", options: ["setback", "hard moment", "difficult day"] },
     { pattern: "failure|failures", options: ["setback", "hard moment", "lesson"] },
     { pattern: "failed", options: ["had a setback", "didn't get the result I wanted", "found it hard"] }
   ];
@@ -924,7 +1018,10 @@ function restartCheckin() {
     "Nobody ever listens to me, and I'm completely useless.",
     "I should have known better. I'm such an idiot.",
     "Everything is a disaster, and it's all my fault.",
-    "I can't do anything right, and everyone else has it figured out."
+    "I can't do anything right, and everyone else has it figured out.",
+    "Everyone thinks I'm awkward, and I'll never fit in.",
+    "I should be further ahead by now. I'm falling behind.",
+    "I don't deserve a break until everything is finished."
   ];
 
   const softenInput = document.getElementById("soften-input");
@@ -938,7 +1035,7 @@ function restartCheckin() {
   let softenParts = [];
   let softenExampleIndex = 0;
 
-  // "Always" -> "Sometimes" (keeps a capital letter at the start)
+  // Preserve capitalization at the beginning of a replacement
   function softenApplyCase(original, replacement) {
     const first = original.charAt(0);
 
@@ -949,17 +1046,22 @@ function restartCheckin() {
     return replacement;
   }
 
-  // Cuts the sentence into plain pieces and loud words
+  // Find matches, prioritize the earliest and longest expressions,
+  // and prevent overlapping or partial-word matches.
   function parseSoftenText(text) {
     const clean = text.replace(/[’‘]/g, "'");
     const found = [];
 
     softenWords.forEach((entry, entryIndex) => {
-      const regex = new RegExp("\\b(?:" + entry.pattern + ")\\b", "gi");
+      const regex = new RegExp(
+        "(?<![A-Za-z0-9_])(?:" + entry.pattern + ")(?![A-Za-z0-9_])",
+        "gi"
+      );
+
       let match;
 
       while ((match = regex.exec(clean)) !== null) {
-        if (match[0].length === 0) {
+        if (!match[0].length) {
           regex.lastIndex++;
           continue;
         }
@@ -967,19 +1069,24 @@ function restartCheckin() {
         found.push({
           start: match.index,
           end: match.index + match[0].length,
-          entryIndex: entryIndex
+          entryIndex
         });
       }
     });
 
-    // earlier first; if they start together, the longer one wins
-    found.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    // Earliest match first; longest match wins when starting at the same position.
+    found.sort((a, b) =>
+      a.start - b.start ||
+      (b.end - b.start) - (a.end - a.start) ||
+      a.entryIndex - b.entryIndex
+    );
 
     const parts = [];
     let cursor = 0;
 
-    found.forEach((hit) => {
-      if (hit.start < cursor) return; // overlaps one we already took
+    found.forEach(hit => {
+      // Ignore matches that overlap an already selected expression.
+      if (hit.start < cursor) return;
 
       if (hit.start > cursor) {
         parts.push({ text: clean.slice(cursor, hit.start) });
@@ -1021,38 +1128,39 @@ function restartCheckin() {
       word.className = part.choice ? "soft-word swapped" : "soft-word loud";
       word.textContent = part.choice || part.text;
       word.dataset.index = String(index);
+
       word.setAttribute(
         "aria-label",
         part.choice
           ? `Softened to: ${part.choice}. Tap to change.`
-          : `Loud word: ${part.text}. Tap for softer choices.`
+          : `Loud expression: ${part.text}. Tap for alternative wording.`
       );
 
       word.addEventListener("click", () => openSoftenChoices(index));
       softenSentence.appendChild(word);
     });
 
-    const plural = loudCount === 1 ? "word" : "words";
+    const plural = loudCount === 1 ? "expression" : "expressions";
 
     if (loudCount === 0) {
       softenStatus.textContent = modeText(
-        "I didn't spot any extra-loud words. If it still sounds harsh, try adding “right now” or “this time”.",
+        "I didn't spot any extra-rigid expressions. If the sentence still sounds harsh, try adding “right now” or “this time”.",
         "I didn't find any loud words. You can still add “right now” or “this time”."
       );
     } else if (softCount === 0) {
       softenStatus.textContent = modeText(
-        `I found ${loudCount} loud ${plural}. Tap one to see gentler choices. (You may need a tiny tweak so the sentence reads smoothly.)`,
-        `I found ${loudCount} loud ${plural}. Tap one to pick a softer word.`
+        `I found ${loudCount} rigid ${plural}. Tap one to explore alternatives. You may need to adjust the sentence so it reads naturally.`,
+        `I found ${loudCount} loud ${plural}. Tap one to choose a gentler version.`
       );
     } else if (softCount < loudCount) {
       softenStatus.textContent = modeText(
-        `You softened ${softCount} of ${loudCount}. Tap any highlighted word to change it.`,
+        `You softened ${softCount} of ${loudCount}. Tap any highlighted expression to change it.`,
         `You softened ${softCount} of ${loudCount}. Tap a word to change it.`
       );
     } else {
       softenStatus.textContent = modeText(
-        "Read it slowly, maybe out loud. Does it sound a little different?",
-        "Read it slowly. Does it sound a little kinder?"
+        "Read it slowly, maybe out loud. Does the revised sentence feel more accurate and less harsh?",
+        "Read it slowly. Does the sentence feel a little kinder?"
       );
     }
 
@@ -1073,12 +1181,13 @@ function restartCheckin() {
       `Instead of “${part.text}”, you could say:`,
       `Instead of “${part.text}”, try:`
     );
+
     softenChoices.appendChild(title);
 
     const row = document.createElement("div");
     row.className = "choice-row";
 
-    entry.options.forEach((option) => {
+    entry.options.forEach(option => {
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "choice-chip";
@@ -1118,10 +1227,12 @@ function restartCheckin() {
     if (!text) {
       softenParts = [];
       softenSentence.replaceChildren();
+
       softenStatus.textContent = modeText(
-        "Write a thought first, and I'll look for the loud words.",
+        "Write a thought first, and I'll look for rigid or self-critical expressions.",
         "Write a thought first."
       );
+
       return;
     }
 
@@ -1129,7 +1240,15 @@ function restartCheckin() {
     renderSoftener();
   }
 
-  if (softenInput && softenGo && softenExample && softenOutput && softenStatus && softenSentence && softenChoices) {
+  if (
+    softenInput &&
+    softenGo &&
+    softenExample &&
+    softenOutput &&
+    softenStatus &&
+    softenSentence &&
+    softenChoices
+  ) {
     softenGo.addEventListener("click", runSoftener);
 
     softenExample.addEventListener("click", () => {
@@ -1138,6 +1257,7 @@ function restartCheckin() {
       runSoftener();
     });
   }
+
 
   // ----------------------------------------
   // SPOT THE PATTERN (practice, no points)
